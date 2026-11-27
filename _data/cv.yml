@@ -1,0 +1,200 @@
+# CV content. Rendered by _layouts/cv.html into /cv/ (general) and /cv/tracking/.
+# Any item can carry `only: tracking` or `only: general`; untagged items appear in both.
+# Text fields are Markdown.
+
+name: Fred Cook
+role: Principal Software Engineer
+contact:
+  - text: fred@fredcook.co.uk
+    url: mailto:fred@fredcook.co.uk
+  - text: github.com/fred-cook
+    url: https://github.com/fred-cook
+  - text: fredcook.co.uk
+    url: https://fredcook.co.uk
+  - text: SC cleared
+
+summary:
+  tracking: >-
+    Principal Software Engineer specialising in real-time target tracking. I design and build
+    particle-filter trackers and the sensor-fusion systems around them, from the probabilistic
+    models through to production services that use defence interoperability standards
+    (SAPIENT / BSI Flex 335). PhD in physics; SC cleared.
+  general: >-
+    Principal Software Engineer and physicist with ten years of Python. I build data-heavy,
+    real-time systems end to end: probabilistic algorithms, computer vision, GPU computing,
+    distributed services and the test and CI infrastructure that keeps them reliable. I'm comfortable
+    taking a problem from bid to prototype to product. SC cleared.
+
+experience:
+  - org: Riskaware
+    place: Bristol
+    dates: Oct 2021 – present
+    title: Software Engineer → Principal Software Engineer
+    projects:
+      - name: "Octa: multi-sensor tracking and classification"
+        dates: 2022 – present
+        intro: >-
+          Founding developer, and now a lead contributor, on a containerised system that tracks,
+          classifies and assesses aerial targets (drones, aircraft, birds) in real time from
+          many different sensors. It runs as about 16 Docker services over RabbitMQ and speaks
+          SAPIENT (BSI Flex 335) to external sensors and command systems. I wrote about 55% of
+          the non-merge commits, reviewed and merged more than 200 merge requests in a team of
+          about 10, and mentor new developers joining the project.
+        groups:
+          - heading: Particle filter (designed and built from scratch, about 99% of the current code)
+            items:
+              - text: >-
+                  Designed and wrote the tracking engine: a multiple-model SIR particle filter in
+                  fully vectorised NumPy that tracks targets in 3D and **classifies them at the
+                  same time**. Each target class (rotary wing, fixed wing, aircraft, bird) has its
+                  own motion models, so the model posterior gives a target-type likelihood.
+              - only: tracking
+                text: >-
+                  Motion models: constant velocity, constant acceleration and coordinated turn, with
+                  interacting-model transitions through a block-diagonal Markov matrix, plus speed,
+                  height and lateral-acceleration envelopes.
+              - only: tracking
+                text: >-
+                  Systematic resampling triggered by effective sample size, adaptive particle counts
+                  (10k → 1k), full-covariance and missing-axis likelihoods using per-detection
+                  sensor errors, and recovery of lost tracks.
+              - text: >-
+                  Took the filter through three architectures as the system grew: a standalone
+                  library, a single vectorised multi-target array, and per-target filters in their
+                  own service.
+              - only: tracking
+                text: >-
+                  Prototyped a particle PHD filter for target birth and death (clustering with
+                  Gaussian mixtures and BIC) and a batched PyTorch filter that can run on a GPU.
+              - only: tracking
+                text: >-
+                  Built an offline batch runner that turns recorded data into classifier training
+                  sets, and a filter performance metric. The filter has about 180 unit tests.
+          - heading: System architecture and integration
+            items:
+              - text: >-
+                  Shaped the service architecture: RabbitMQ messaging with Pydantic-validated
+                  schemas, shared libraries, and separating out the fusion engine and tracker as their
+                  own services.
+              - text: >-
+                  Created and owned the **Bayesian fusion engine**, which combines tracker, CNN,
+                  intent, anomaly and deception classifier outputs into one posterior per target, with
+                  hysteresis-based threat and decoy alerting.
+              - text: >-
+                  Built the **SAPIENT gateway**, the headline feature of v3.0: protobuf over TCP in
+                  server and client modes, registration, status and detection reporting, alerts and
+                  ICD compliance.
+              - text: >-
+                  Load-tested the full system on recorded trial data: it sustained about 200
+                  detections/s (about 22 targets at 10 Hz) with a median latency of about 30 ms at 20
+                  targets.
+              - text: >-
+                  Found and fixed an activation-function mismatch in the anomaly detector that cut
+                  false anomaly flags on background traffic from 26% to 1%.
+              - text: >-
+                  Created the team's typed **SAPIENT Python library** (Flex 335 v1 and v2) with
+                  automated build and release, and a **test-data simulator** with synthetic target
+                  and rotating-radar sensor models.
+              - only: general
+                text: >-
+                  Built data pipelines that turn real sensor trial recordings into labelled,
+                  replayable datasets, and helped grow the test suite to about 720 tests with
+                  end-to-end integration tests in GitLab CI.
+
+      - name: Passive bearings-only tracking
+        dates: 2024 – 2025
+        intro: >-
+          Sole developer of a prototype multi-target tracker for a UK MOD customer, across two
+          three-month projects.
+        items:
+          - text: >-
+              Built a particle-filter tracker that estimates target position and motion from
+              passive bearings alone, measured from a single moving platform with hull-mounted or
+              towed sensors. It tracks several targets at once and is written in Python and NumPy.
+          - only: tracking
+            text: >-
+              Dealt with bearings-only observability (range is unobservable without ownship
+              manoeuvre) and with the mirror-image ambiguity that towed arrays produce, keeping
+              both hypotheses alive until they could be resolved.
+
+      - name: Seabed infrastructure damage detection
+        dates: 2026
+        items:
+          - text: >-
+              Built an OpenCV computer-vision pipeline that searches hundreds of square kilometres
+              of side-scan sonar imagery for linear scars left by towed objects that could damage
+              underwater infrastructure.
+          - text: >-
+              Tiled the imagery, denoised it, ran Canny edge detection and linear Hough
+              transforms, filtered the candidate lines and wrote georeferenced detections out for
+              GIS review.
+
+      - name: Crowd evacuation modelling on GPU
+        dates: 2021 – 2022
+        items:
+          - text: >-
+              Modelled crowds leaving a stadium with Dijkstra-based path finding, accelerated
+              on GPU with CuPy, simulating **100,000 people in real time**.
+
+      - name: Bids and mentoring
+        items:
+          - text: >-
+              Wrote or co-wrote many technical bids across a wide range of topics, including
+              navigation from signals of opportunity in GNSS-denied environments, multi-camera
+              pixel-to-voxel detection of objects in an airspace, and passive bearings-only tracking.
+          - text: Mentored three developers joining Octa, getting them productive on the codebase.
+
+education:
+  - name: PhD Physics
+    org: University of Bristol
+    dates: 2016 – 2021
+    text: >-
+      *Development of Apparatus for Ice Nucleation Studies.* Built three automated experimental
+      systems ([one published](https://amt.copernicus.org/articles/13/2785/2020)), including
+      OpenCV software to detect and track freezing droplets, a reverse-engineered picolitre
+      droplet printer, and microcontroller-based experiment control.
+  - name: MSci Physics
+    org: University of Bristol
+    dates: 2012 – 2016
+    text: First class honours.
+  - name: A-levels
+    org: Alleyn's School
+    dates: 2012
+    text: Physics A\*, Maths A\*, Economics A.
+
+skills:
+  - name: Python (10 years)
+    text: >-
+      NumPy, SciPy, pandas, PyTorch, scikit-learn, OpenCV, CuPy, Pydantic, FastAPI, asyncio,
+      pytest, mypy, ruff, uv
+  - name: Estimation and tracking
+    text: >-
+      Particle filters (SIR, multiple-model, PHD), bearings-only tracking, Bayesian fusion,
+      sensor error models and coordinate frames
+  - name: Computer vision and GPU
+    text: OpenCV (edge detection, Hough transforms, object tracking), CuPy and PyTorch on GPU
+  - name: Systems
+    text: >-
+      Docker, RabbitMQ, Protocol Buffers and SAPIENT / BSI Flex 335, PostgreSQL/PostGIS,
+      GitLab CI, Azure
+  - name: Other
+    text: C/C++, Go (hobby), git, AI-assisted development
+
+projects:
+  - name: grid-filler
+    url: https://github.com/fred-cook/grid-filler
+    text: >-
+      Fits theme words into a crossword grid while keeping the rest of the grid fillable from
+      a full dictionary.
+  - name: numpy-gnn
+    url: https://github.com/fred-cook/numpy-gnn
+    text: A graph neural network written from first principles in NumPy.
+  - name: fredcook.co.uk
+    url: https://fredcook.co.uk
+    text: This site, including an interactive map of Bristol pubs with dartboards, and cryptic crosswords.
+
+publications:
+  - text: >-
+      Cook et al., [*A pyroelectric thermal sensor for automated ice nucleation
+      detection*](https://amt.copernicus.org/articles/13/2785/2020/), Atmos. Meas. Tech. 13,
+      2785–2795 (2020).

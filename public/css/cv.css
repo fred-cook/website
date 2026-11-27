@@ -1,0 +1,122 @@
+/* CV pages (_layouts/cv.html). Builds on poole.css / hyde.css. */
+
+.cv { font-size: .9rem; }
+.cv h2 {
+  font-size: 1.3rem;
+  margin: 2rem 0 .75rem;
+  padding-bottom: .25rem;
+  border-bottom: 2px solid #202020;
+}
+.cv h3 { font-size: 1.1rem; margin: 1rem 0 0; }
+.cv h4 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+.cv h5 {
+  font-size: .85rem;
+  margin: .75rem 0 .25rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #6b6b6b;
+}
+.cv ul { padding-left: 1.2rem; margin-bottom: .5rem; }
+.cv li { margin-bottom: .2rem; }
+.cv p { margin-bottom: .5rem; }
+
+/* Header */
+.cv-header { margin-bottom: 1.5rem; }
+.cv-name { margin: 0; font-size: 2.2rem; }
+.cv-role { font-size: 1.1rem; color: #6b6b6b; margin: 0 0 .5rem; }
+.cv-contact { list-style: none; padding: 0 !important; margin: 0 0 1rem; }
+.cv-contact li { display: inline; }
+.cv-contact li + li::before { content: " · "; color: #aaa; }
+.cv-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.cv-button {
+  display: inline-block;
+  padding: .35rem .9rem;
+  background: #202020;
+  color: #fff !important;
+  border-radius: 3px;
+  font-weight: bold;
+}
+.cv-button:hover { text-decoration: none; background: #268bd2; }
+.cv-alt { font-size: .85rem; }
+
+.cv-summary { font-size: 1rem; color: #313131; }
+
+/* Entry heading with right-aligned dates */
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.cv-dates { white-space: nowrap; color: #6b6b6b; font-size: .85rem; }
+.cv-place { font-weight: normal; color: #6b6b6b; }
+.cv-title { font-style: italic; color: #6b6b6b; }
+.cv-intro p { margin-bottom: .4rem; }
+
+.cv-skills dt { float: left; clear: left; width: 12.5rem; }
+.cv-skills dd { margin: 0 0 .4rem 13rem; }
+@media (max-width: 40em) {
+  .cv-skills dt { float: none; width: auto; }
+  .cv-skills dd { margin-left: 0; }
+}
+
+/* The print sidebar only exists on paper; on screen the frame table is just blocks. */
+.cv-print-sidebar, .cv-frame thead, .cv-frame tfoot { display: none; }
+.cv-frame, .cv-frame tbody, .cv-frame tr, .cv-frame td { display: block; padding: 0; border: 0; }
+
+/*
+ * Print / PDF: mimic the desktop site, with a dark sidebar down the left of every page
+ * (position: fixed repeats on each printed page) and the CV in the content column.
+ */
+@media print {
+  @page { size: A4; margin: 0; }
+  .cv-frame { display: table; width: 100%; border-collapse: collapse; }
+  .cv-frame thead { display: table-header-group; }
+  .cv-frame tfoot { display: table-footer-group; }
+  .cv-frame tbody { display: table-row-group; }
+  .cv-frame tr { display: table-row; }
+  .cv-frame td { display: table-cell; }
+  .cv-frame-gap { height: 14mm; }
+  html { font-size: 12px; }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sidebar, .cv-header { display: none; }
+
+  .cv-print-sidebar {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 52mm;
+    box-sizing: border-box;
+    padding: 30mm 6mm 0 7mm;
+    background: #202020;
+    color: rgba(255,255,255,.6);
+  }
+  .cv-print-sidebar h1 {
+    color: #fff;
+    font-family: monospace, serif;
+    font-size: 2.3rem;
+    line-height: 1.1;
+    margin: 0 0 .75rem;
+  }
+  .cv-print-sidebar .lead { margin-bottom: 1.5rem; }
+  .cv-print-sidebar a { color: #fff; }
+  .cv-print-sidebar .cv-contact li { display: block; margin-bottom: .4rem; }
+  .cv-print-sidebar .cv-contact li + li::before { content: none; }
+
+  .content {
+    max-width: none;
+    margin: 0 12mm 0 60mm !important;
+    padding: 0 !important;
+  }
+  .cv { font-size: 1rem; }
+  .cv h2 { margin-top: 1.2rem; break-after: avoid; }
+  .cv h3, .cv h4, .cv h5, .cv-entry-head { break-after: avoid; }
+  .cv li { break-inside: avoid; }
+  .cv-summary { margin-top: 0; }
+  .cv a { color: #268bd2; }
+}

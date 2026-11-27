@@ -1,0 +1,124 @@
+---
+layout: default
+---
+{%- comment -%}
+  Renders _data/cv.yml. Set `variant: general` or `variant: tracking` in the page front matter;
+  items tagged `only: <other variant>` are skipped. `pdf:` is the path to the matching PDF.
+{%- endcomment -%}
+{%- assign cv = site.data.cv -%}
+{%- assign v = page.variant -%}
+<link rel="stylesheet" href="{{ '/public/css/cv.css' | relative_url }}">
+
+{%- capture contact_list -%}
+<ul class="cv-contact">
+  {%- for c in cv.contact -%}
+  <li>{% if c.url %}<a href="{{ c.url }}">{{ c.text }}</a>{% else %}{{ c.text }}{% endif %}</li>
+  {%- endfor -%}
+</ul>
+{%- endcapture -%}
+
+<!-- Print only: stands in for the site sidebar on every PDF page. -->
+<aside class="cv-print-sidebar" aria-hidden="true">
+  <h1>{{ cv.name }}</h1>
+  <p class="lead">{{ cv.role }}</p>
+  {{ contact_list }}
+</aside>
+
+<!-- The table only matters in print: its header and footer rows repeat on every page as top
+     and bottom margins, so the page itself can have zero margin and the sidebar can bleed. -->
+<table class="cv-frame"><thead><tr><td><div class="cv-frame-gap"></div></td></tr></thead>
+<tfoot><tr><td><div class="cv-frame-gap"></div></td></tr></tfoot>
+<tbody><tr><td>
+<article class="cv">
+  <header class="cv-header">
+    <h1 class="cv-name">{{ cv.name }}</h1>
+    <p class="cv-role">{{ cv.role }}</p>
+    {{ contact_list }}
+    <p class="cv-actions">
+      {%- if page.pdf %}<a class="cv-button" href="{{ page.pdf | relative_url }}">Download PDF</a>{% endif -%}
+      {%- if page.other_url %}<a class="cv-alt" href="{{ page.other_url | relative_url }}">{{ page.other_label }}</a>{% endif -%}
+    </p>
+  </header>
+
+  <div class="cv-summary">{{ cv.summary[v] | markdownify }}</div>
+
+  <section>
+    <h2>Experience</h2>
+    {%- for job in cv.experience %}
+    <div class="cv-entry-head">
+      <h3>{{ job.org }} <span class="cv-place">· {{ job.place }}</span></h3>
+      <span class="cv-dates">{{ job.dates }}</span>
+    </div>
+    <p class="cv-title">{{ job.title }}</p>
+
+    {%- for proj in job.projects %}
+    {%- unless proj.only and proj.only != v %}
+    <div class="cv-project">
+      <div class="cv-entry-head">
+        <h4>{{ proj.name }}</h4>
+        {%- if proj.dates %}<span class="cv-dates">{{ proj.dates }}</span>{% endif %}
+      </div>
+      {%- if proj.intro %}<div class="cv-intro">{{ proj.intro | markdownify }}</div>{% endif %}
+
+      {%- if proj.items %}
+      <ul>
+        {%- for item in proj.items %}{% unless item.only and item.only != v %}
+        <li>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+        {%- endunless %}{% endfor %}
+      </ul>
+      {%- endif %}
+
+      {%- for group in proj.groups %}
+      <h5>{{ group.heading }}</h5>
+      <ul>
+        {%- for item in group.items %}{% unless item.only and item.only != v %}
+        <li>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+        {%- endunless %}{% endfor %}
+      </ul>
+      {%- endfor %}
+    </div>
+    {%- endunless %}
+    {%- endfor %}
+    {%- endfor %}
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    {%- for ed in cv.education %}
+    <div class="cv-entry-head">
+      <h3>{{ ed.name }} <span class="cv-place">· {{ ed.org }}</span></h3>
+      <span class="cv-dates">{{ ed.dates }}</span>
+    </div>
+    <div class="cv-intro">{{ ed.text | markdownify }}</div>
+    {%- endfor %}
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="cv-skills">
+      {%- for s in cv.skills %}{% unless s.only and s.only != v %}
+      <dt>{{ s.name }}</dt>
+      <dd>{{ s.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>
+      {%- endunless %}{% endfor %}
+    </dl>
+  </section>
+
+  <section>
+    <h2>Personal projects</h2>
+    <ul>
+      {%- for p in cv.projects %}{% unless p.only and p.only != v %}
+      <li><a href="{{ p.url }}"><strong>{{ p.name }}</strong></a>: {{ p.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+      {%- endunless %}{% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    <ul>
+      {%- for p in cv.publications %}
+      <li>{{ p.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+</article>
+</td></tr></tbody></table>

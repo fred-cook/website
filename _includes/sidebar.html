@@ -26,6 +26,10 @@
         {% endif %}
       {% endfor %}
 
+      {% assign cv_page = site.pages | where: "permalink", "/cv/" | first %}
+      {% if cv_page %}
+      <a class="sidebar-nav-item{% if page.layout == "cv" %} active{% endif %}" href="/cv/">CV</a>
+      {% endif %}
       <a class="sidebar-nav-item" href="https://github.com/fred-cook/">Github</a>
       <a class="sidebar-nav-item" href="https://bsky.app/profile/fredcook.co.uk">Bluesky</a>
       <a class="sidebar-nav-item" href="https://letterboxd.com/fuverdred/">Letterboxd</a>
