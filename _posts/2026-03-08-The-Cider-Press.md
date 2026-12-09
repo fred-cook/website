@@ -11,7 +11,7 @@ rating: 7
 
 # Deprecated Pub
 
-_The Cider Press no longer exists; it is now [The Two Suns](https://fredcook.co.uk/2026/03/08/The-Two-Suns). I'll leave this post here for the archive_
+_The Cider Press no longer exists; it is now [The Two Suns](https://fredcook.co.uk/2026/11/21/The-Two-Suns). I'll leave this post here for the archive_
 
 I hadn't been in the Cider Press since I was an undergraduate, normally quite worse for wear on Gloucester Road pub crawls. Since I knew it had a dartboard, and I had an hour to spare, I popped in on a very quiet Sunday afternoon. There was nothing on cask and limited keg options, but the Guinness was well poured and in an immaculate glass.
 
