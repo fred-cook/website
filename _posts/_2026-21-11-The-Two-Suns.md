@@ -25,11 +25,11 @@ alt="A close up picture of the board"
 caption="Fresh looking pie (I'm trying to coin some slang for dartboard)"
 %}
 
-The oche is the same as the previous incarnation. A very faded line, but with plenty of room for manoeuvring. I didn't check the distance to the board but it felt about right.  
+The oche is the same as the previous incarnation. A very faded line, but with plenty of room for manoeuvring. I didn't check the distance to the board but it felt about right. Two angled lamps on the ceiling light the board nicely in what is otherwise a dark corner of the pub. The backing of the board is very generous, allowing for some wide misses without risking the paintwork on the walls.
 
 {% include figure.html
 src="/images/the-two-suns/oche.jpg"
-alt=""
+alt="A very faded white line, but showing a wide space to throw in"
 caption=""
 %}
 
