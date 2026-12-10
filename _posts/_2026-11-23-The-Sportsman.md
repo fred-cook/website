@@ -17,7 +17,7 @@ alt="A wide shot of the wall with dartboards on"
 caption="The upstairs room, pool tables cropped out"
 %}
 
-The upstairs room was busy, with all pool tables occupied, as well as a gaggle of students around one of the dartboards. 
+The upstairs room was busy, with all pool tables occupied, as well as a gaggle of students around one of the dartboards. I think they were just having a throw rather than playing a particular game
 
 {% include figure.html
 src="/images/the-sportsman/board.jpg"
