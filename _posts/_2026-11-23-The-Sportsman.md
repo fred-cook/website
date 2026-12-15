@@ -17,21 +17,23 @@ alt="A wide shot of the wall with dartboards on"
 caption="The upstairs room, pool tables cropped out"
 %}
 
-The upstairs room was busy, with all pool tables occupied, as well as a gaggle of students around one of the dartboards. I think they were just having a throw rather than playing a particular game
+The upstairs room was busy, with all pool tables occupied, as well as a gaggle of students around one of the dartboards. I think they were just having a throw rather than playing a particular game. We slotted in on the next oche along. The boards were very tired looking Winmau Diamond Pluses. I remember playing on them a couple of years ago, early in my darts obsession, when they were in better nick. Now they are tired, with plenty of segment colour cross-over from the battered sisal. It looks well rotated, with all of the trebles showing damage. For the most part darts would stick in, as long as I switched from my usual quite loopy throw to a harder more direct style. I'm equally bad in both so it's not the end of the world.
 
 {% include figure.html
 src="/images/the-sportsman/board.jpg"
-alt=""
-caption=""
+alt="a close up picture of the board, which has a sort of matted texture like an old dog"
+caption="The board itself, looking worse for wear"
 %}
 
+The oches were great, a nice raised wooden block to slam your foot against. Although, the dark sticky patch behind it shows the use they have had. I assume it is just shoe rubber worn off against the carpet over the years, but it's probably best not to think about it too much. The boards are the correct height, with a couple of large chalkboards either side for scoring.
 
 {% include figure.html
 src="/images/the-sportsman/oche.jpg"
-alt=""
-caption=""
+alt="the oche is a raised wooden plank, curved at the back and straight where you put your foot, about 2.5cm high"
+caption="The oche and ominous dark patch"
 %}
 
+There were a couple of digital options for scoring. One "new" school on the oche nearest the stairs, and a beautiful Conquest Chalkboard 3 on the end wall.
 
 {% include figure.html
 src="/images/the-sportsman/scoring.jpg"
