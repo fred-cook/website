@@ -35,3 +35,8 @@ alt=""
 caption=""
 %}
 
+{% include figure.html
+src="/images/the-ship-inn/fresh_board.jpg"
+alt=""
+caption=""
+%}
