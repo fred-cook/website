@@ -100,16 +100,27 @@
 }
 
 @font-face {
-  font-family: "Meow Script";
-  src: url("/public/fonts/MeowScript-Regular.ttf") format("truetype");
+  font-family: "Cabin Sketch";
+  src: url("/public/fonts/CabinSketch-Regular.ttf") format("truetype");
   font-display: swap;
 }
 
 .pub-links .chalk {
-  font-family: "Meow Script", cursive;
+  font-family: "Cabin Sketch", sans-serif;
   text-anchor: middle;
   fill: #fff9e9;
   fill-opacity: .95;
   stroke: none;
   pointer-events: none;
+}
+
+@font-face {
+  font-family: "Cabin Sketch";
+  src: url("/public/fonts/CabinSketch-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.pub-links .chalk > text:first-child {
+  font-weight: 700;
 }
