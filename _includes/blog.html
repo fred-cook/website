@@ -1,0 +1,43 @@
+<main class="post-feed">
+  {% for post in site.posts %}
+    {% assign board = nil %}
+    {% if forloop.first and post.layout == 'dartboard_review' %}
+      {% comment %}Use the board close-up rather than the first photo of the pub.{% endcomment %}
+      {% assign images = post.content | split: '<img src="' %}
+      {% for image in images offset:1 %}
+        {% assign src = image | split: '"' | first %}
+        {% assign filename = src | split: '/' | last | downcase %}
+        {% if filename == 'board.jpg' or filename == 'dartboard.jpg' or filename == 'board-close.jpg' %}
+          {% assign board = src %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if forloop.first %}
+      <article>
+        <div class="post-meta">
+          {% if post.pub %}Dartboard review{% else %}Latest post{% endif %} &middot; {{ post.date | date: "%-d %b %Y" }}
+        </div>
+        <h2><a href="{{ post.url }}">{{ post.pub | default: post.title | escape }}</a></h2>
+        {% if post.pub %}<p class="pub-location">{{ post.location | escape }}</p>{% endif %}
+        {% if board %}
+          <a class="board-photo" href="{{ post.url }}" aria-label="Read the dartboard review of {{ post.pub | escape }}" style="background-image:url('{{ board | escape }}')"></a>
+        {% endif %}
+        <p>{{ post.preview | default: post.excerpt | strip_html | strip | truncatewords: 34, "..." }}</p>
+        <a class="feed-link" href="{{ post.url }}">Read {% if post.pub %}review{% else %}post{% endif %} &rarr;</a>
+      </article>
+    {% else %}
+      {% if forloop.index == 2 %}
+        <h2 class="recent-heading">Earlier posts</h2>
+      {% endif %}
+      {% assign emoji = post.title | split: ' ' | first %}
+      {% assign title = post.title | remove_first: emoji | strip %}
+      <a class="recent-post" href="{{ post.url }}">
+        <span class="post-emoji" aria-hidden="true">{{ emoji | escape }}</span>
+        <span>{{ post.pub | default: title | escape }}
+          <small>{% if post.location %}{{ post.location | escape }} &middot; {% endif %}{{ post.date | date: "%-d %b %Y" }}</small>
+        </span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</main>
