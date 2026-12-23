@@ -1,27 +1,29 @@
-<!-- Geometry from images/background.svg, in the same viewBox. -->
-<svg class="pub-links" viewBox="0 0 1535 1019" role="group" aria-label="Explore the pub">
-  <a href="https://app.thestorygraph.com/profile/fuverdred" aria-label="Book Club on StoryGraph" target="_blank" rel="noopener noreferrer">
-    <title>Book Club on StoryGraph</title>
-    <rect id="upper_chalkboard_1" width="252.78679" height="94.150757" x="552.31372" y="75.035538" />
-    <svg class="chalk" aria-hidden="true" viewBox="0 0 250 94" x="552" y="75" width="250" height="94">
-      <text x="125" y="39" font-size="36">Book Club</text>
-      <path d="M42 49 Q109 46 207 49 L206 50 Q108 49 44 51 Z"/>
-      <text x="125" y="80" font-size="24">StoryGraph</text>
+<!-- Geometry from images/background_2_optimised.svg, in the same viewBox. -->
+<svg class="pub-links" viewBox="0 0 1536 1024" role="group" aria-label="Explore the pub">
+  <a href="https://app.thestorygraph.com/profile/fuverdred" aria-label="Currently Reading on StoryGraph &ndash; {{ site.data.clubs.book.title | escape }} ({{ site.data.clubs.book.detail | escape }})" target="_blank" rel="noopener noreferrer">
+    <title>Currently Reading on StoryGraph &ndash; {{ site.data.clubs.book.title | escape }} ({{ site.data.clubs.book.detail | escape }})</title>
+    <rect id="chalkboard_book" width="131.51401" height="70.274513" x="624.10455" y="220.19347" />
+    <svg class="chalk" aria-hidden="true" viewBox="0 0 250 136" x="624.10455" y="220.19347" width="131.51401" height="70.274513">
+      <text x="125" y="31" font-size="25">Currently Reading</text>
+      <path d="M42 40 Q109 37 207 40 L206 42 Q108 40 44 43 Z"/>
+      <text class="club-title" x="125" y="80" font-size="26">{{ site.data.clubs.book.title | escape }}</text>
+      <text class="club-detail" x="125" y="128" font-size="24">{{ site.data.clubs.book.detail | escape }}</text>
     </svg>
   </a>
-  <a href="https://letterboxd.com/fuverdred/" aria-label="Film Club on Letterboxd" target="_blank" rel="noopener noreferrer">
-    <title>Film Club on Letterboxd</title>
-    <rect id="upper_chalkboard_2" width="259.50818" height="98.287842" x="859.13477" y="75.660423" />
-    <svg class="chalk" aria-hidden="true" viewBox="0 0 250 94" x="859" y="76" width="250" height="94">
-      <text x="125" y="39" font-size="36">Film Club</text>
-      <path d="M42 49 Q109 46 207 49 L206 50 Q108 49 44 51 Z"/>
-      <text x="125" y="80" font-size="24">Letterboxd</text>
+  <a href="https://letterboxd.com/fuverdred/" aria-label="Last Watched on Letterboxd &ndash; {{ site.data.clubs.film.title | escape }} ({{ site.data.clubs.film.detail | escape }})" target="_blank" rel="noopener noreferrer">
+    <title>Last Watched on Letterboxd &ndash; {{ site.data.clubs.film.title | escape }} ({{ site.data.clubs.film.detail | escape }})</title>
+    <rect id="chalkboard_film" width="114.76389" height="70.987976" x="849.48944" y="219.8261" />
+    <svg class="chalk" aria-hidden="true" viewBox="0 0 250 136" x="849.48944" y="219.8261" width="114.76389" height="70.987976">
+      <text x="125" y="31" font-size="29">Last Watched</text>
+      <path d="M42 40 Q109 37 207 40 L206 42 Q108 40 44 43 Z"/>
+      <text class="club-title" x="125" y="80" font-size="26">{{ site.data.clubs.film.title | escape }}</text>
+      <text class="club-detail" x="125" y="128" font-size="24">{{ site.data.clubs.film.detail | escape }}</text>
     </svg>
   </a>
   <a href="mailto:fred@fredcook.co.uk" aria-label="Email fred@fredcook.co.uk">
     <title>Email fred@fredcook.co.uk</title>
-    <rect id="upper_chalkboard_3" width="257.38699" height="95.459419" x="1166.7262" y="77.074638" />
-    <svg class="chalk" aria-hidden="true" viewBox="0 0 250 94" x="1167" y="77" width="250" height="94">
+    <rect id="chalkboard_contact" width="128.015" height="66.965324" x="1046.1261" y="221.24585" />
+    <svg class="chalk" aria-hidden="true" viewBox="0 0 250 94" x="1046.1261" y="221.24585" width="128.015" height="66.965324">
       <text x="125" y="39" font-size="36">Get in Touch</text>
       <path d="M42 49 Q109 46 207 49 L206 50 Q108 49 44 51 Z"/>
       <text x="125" y="80" font-size="21">fred@fredcook.co.uk</text>
@@ -29,53 +31,57 @@
   </a>
   <a href="/map.html" aria-label="Pub dartboard map">
     <title>Pub dartboard map</title>
-    <ellipse id="dartboard" cx="134.25031" cy="361.25037" rx="108.12177" ry="115.12177" transform="translate(-3.0851364e-4,-3.7148595e-4)" />
+    <ellipse id="dartboard" cx="296.25647" cy="416.6994" rx="77.633003" ry="82.12912" />
   </a>
-  <a href="/archive.html#dartboard-review" aria-label="Latest dartboard reviews">
-    <title>Latest dartboard reviews</title>
-    <path d="m 291.38811,257.55792 23.87886,0.32489 c 0,0 14.93619,-29.78109 37.19774,-31.94699 h 18.5513 c 0,0 23.87886,3.35713 37.57828,31.6221 l 23.11779,0.10834 0.85621,256.98373 H 290.72217 Z" id="chalkboard" />
-    <svg class="chalk" aria-hidden="true" viewBox="0 0 142 289" x="291" y="226" width="142" height="289">
+  <g class="review-board" role="group" aria-label="Latest dartboard reviews">
+    <path d="m 397.88758,345.68366 v 175.68628 l 103.40392,0.66928 1.67321,-177.69412 h -12.3817 c 0,0 -38.14902,-59.90066 -79.97909,-0.33464 z" id="chalkboard" />
+    <svg class="chalk" viewBox="0 0 142 289" x="398" y="322" width="105" height="200">
       <text x="71" y="32" font-size="23">Latest</text>
       <text x="71" y="59" font-size="29">Reviews</text>
       <path d="M14 67 Q70 64 129 67 L127 69 Q70 67 14 69 Z"/>
       {% assign reviews = site.posts | where: "layout", "dartboard_review" %}
       {% for review in reviews limit:3 %}
-      <g transform="translate(71 {{ forloop.index0 | times: 57 | plus: 94 }})">
+      <a href="{{ review.url | relative_url | escape }}" aria-label="{{ review.pub | escape }}, {{ review.rating | escape }} out of 10"
+         transform="translate(71 {{ forloop.index0 | times: 57 | plus: 94 }})">
+        <title>Read the review of {{ review.pub | escape }}</title>
+        <rect x="-69" y="-21" width="138" height="56" rx="5"/>
         <text class="pub-name" font-size="20">{{ review.pub | escape }}</text>
         <text y="24" font-size="23">{{ review.rating | escape }}/10</text>
-      </g>
+      </a>
       {% endfor %}
       <path d="M14 245 Q70 246 129 244 L129 246 Q70 248 14 247 Z"/>
-      <text x="71" y="272" font-size="21">All reviews ›</text>
+      <a href="/archive.html#dartboard-review" aria-label="All dartboard reviews">
+        <rect x="2" y="248" width="138" height="40" rx="5"/>
+        <text x="71" y="272" font-size="21">All reviews ›</text>
+      </a>
     </svg>
-  </a>
-  <!-- Clip the entire painted link, including its glow, behind the Bluesky handle. -->
-  <defs>
-    <clipPath id="frame-visible">
-      <path d="M940 300 H1140 V416 H1097 Q1090 419 1091 429 L1093 434
-               C1083 451 1080 465 1086 485 L1091 510 H970 L976 485 C982 465 979 451 968 434 L970 429 Q971 419 965 416 H940 Z" />
-    </clipPath>
-  </defs>
-  <g clip-path="url(#frame-visible)">
-    <a href="/lads.html" aria-label="Random photograph">
-      <title>Random photograph</title>
-      <rect id="picture_frame" width="139.5" height="171.25" x="970.25" y="319" />
-    </a>
   </g>
+  <a href="/lads.html" aria-label="Random photograph">
+    <title>Random photograph</title>
+    <rect id="picture_frame" width="100.33" height="136.77017" x="863.45038" y="380.02228" />
+  </a>
+  <a href="/archive.html#electronics" aria-label="Electronics projects">
+    <title>Electronics projects</title>
+    <rect width="44.147888" height="33.110916" id="electronics" x="796.36169" y="412.43399" />
+  </a>
+  <a href="/archive.html#music" aria-label="Music">
+    <title>Music</title>
+    <rect width="74.248047" height="49.498695" id="record_player" x="592.93915" y="488.185" />
+  </a>
   <a href="/commuter.html" aria-label="My commuter bike">
     <title>My commuter bike</title>
-    <ellipse id="pump_clip_bike" cx="816.30396" cy="547.33893" rx="34.455002" ry="32.474689" />
+    <path d="m 983.34118,598.92288 c 0,0 17.65232,6.27451 38.23272,0.92026 0,0 2.5098,-2.25883 -0.8366,-5.43791 0,0 -3.0955,-5.85621 -6.6092,-5.35425 0,0 2.4262,-4.09934 -3.4301,-9.45359 0,0 24.9308,-18.23791 -0.5019,-36.14118 0,0 1.5895,-1.75686 -0.251,-3.84837 0,0 2.5098,-1.42222 -0.3346,-4.43398 0,0 5.8562,-16.81569 -0.8366,-40.24053 0,0 2.1751,-2.59346 -1.2549,-5.0196 0,0 5.7725,-7.36209 -4.5177,-10.37386 0,0 -11.21045,0.4183 -4.01568,10.03922 0,0 -4.35032,0.92026 -2.59346,4.93594 0,0 -8.11503,14.38955 -0.8366,39.48759 0,0 -2.67713,2.00784 0.4183,5.60522 0,0 -2.00784,2.00785 -0.50196,4.26667 0,0 -24.59608,18.57255 -0.75294,35.30458 0,0 -0.50196,5.27058 -4.60131,8.11503 0,0 -4.51765,4.09935 -3.34641,6.94379 0,0 -4.51764,0.75295 -3.43006,4.68497 z" id="pump_clip_4" />
   </a>
   <a href="https://github.com/fred-cook/" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
     <title>GitHub</title>
-    <ellipse id="pump_clip_github" cx="961.8139" cy="546.66309" rx="34.455338" ry="32.474689" />
+    <path d="m 1032.8297,598.96952 c 0,0 17.6524,6.27451 38.2327,0.92026 0,0 2.5098,-2.25883 -0.8366,-5.43791 0,0 -3.0955,-5.85621 -6.6092,-5.35425 0,0 2.4262,-4.09934 -3.4301,-9.45359 0,0 24.9308,-18.23791 -0.5019,-36.14118 0,0 1.5895,-1.75686 -0.251,-3.84837 0,0 2.5098,-1.42222 -0.3346,-4.43398 0,0 5.8562,-16.81569 -0.8366,-40.24053 0,0 2.1751,-2.59346 -1.2549,-5.0196 0,0 5.7725,-7.36209 -4.5176,-10.37386 0,0 -11.2105,0.4183 -4.0157,10.03922 0,0 -4.3503,0.92026 -2.5935,4.93594 0,0 -8.115,14.38955 -0.8366,39.48759 0,0 -2.6771,2.00784 0.4183,5.60522 0,0 -2.0078,2.00785 -0.5019,4.26667 0,0 -24.5961,18.57255 -0.753,35.30458 0,0 -0.5019,5.27058 -4.6013,8.11503 0,0 -4.5176,4.09935 -3.3464,6.94379 0,0 -4.5176,0.75295 -3.4301,4.68497 z" id="pump_clip_3" />
   </a>
   <a href="https://bsky.app/profile/fredcook.co.uk" aria-label="Bluesky" target="_blank" rel="noopener noreferrer">
     <title>Bluesky</title>
-    <ellipse id="pump_clip_bluesky" cx="1102.9465" cy="547.04462" rx="34.455338" ry="32.474689" />
+    <path d="m 1080.7536,598.6977 c 0,0 17.6523,6.27451 38.2327,0.92026 0,0 2.5098,-2.25883 -0.8366,-5.43791 0,0 -3.0955,-5.85621 -6.6092,-5.35425 0,0 2.4262,-4.09934 -3.4301,-9.45359 0,0 24.9308,-18.23791 -0.5019,-36.14118 0,0 1.5895,-1.75686 -0.251,-3.84837 0,0 2.5098,-1.42222 -0.3346,-4.43398 0,0 5.8562,-16.81569 -0.8366,-40.24053 0,0 2.1751,-2.59346 -1.2549,-5.0196 0,0 5.7725,-7.36209 -4.5177,-10.37386 0,0 -11.2104,0.4183 -4.0157,10.03922 0,0 -4.3503,0.92026 -2.5934,4.93594 0,0 -8.1151,14.38955 -0.8366,39.48759 0,0 -2.6772,2.00784 0.4183,5.60522 0,0 -2.0079,2.00785 -0.502,4.26667 0,0 -24.5961,18.57255 -0.7529,35.30458 0,0 -0.502,5.27058 -4.6013,8.11503 0,0 -4.5177,4.09935 -3.3464,6.94379 0,0 -4.5177,0.75295 -3.4301,4.68497 z" id="pump_clip_2" />
   </a>
   <a href="https://www.google.com/maps/d/viewer?mid=1pgF_A7wvn17yKz4KNUWqZZ62fl7Rfa8" aria-label="National Bass Map" target="_blank" rel="noopener noreferrer">
     <title>National Bass Map</title>
-    <ellipse id="pump_clip_bass" cx="1038.0403" cy="548.45978" rx="34.455338" ry="32.474689" transform="translate(189.99999,-1.0000136)" />
+    <path d="m 1130.5435,597.90976 c 0,0 17.6523,6.27451 38.2327,0.92026 0,0 2.5098,-2.25883 -0.8366,-5.43791 0,0 -3.0955,-5.85621 -6.6092,-5.35425 0,0 2.4262,-4.09934 -3.4301,-9.45359 0,0 24.9308,-18.23791 -0.5019,-36.14118 0,0 1.5895,-1.75686 -0.251,-3.84837 0,0 2.5098,-1.42222 -0.3346,-4.43398 0,0 5.8562,-16.81569 -0.8366,-40.24053 0,0 2.1751,-2.59346 -1.2549,-5.0196 0,0 5.7725,-7.36209 -4.5177,-10.37386 0,0 -11.2104,0.4183 -4.0157,10.03922 0,0 -4.3503,0.92026 -2.5934,4.93594 0,0 -8.1151,14.38955 -0.8366,39.48759 0,0 -2.6772,2.00784 0.4183,5.60522 0,0 -2.0079,2.00785 -0.502,4.26667 0,0 -24.5961,18.57255 -0.7529,35.30458 0,0 -0.502,5.27058 -4.6013,8.11503 0,0 -4.5177,4.09935 -3.3464,6.94379 0,0 -4.5177,0.75295 -3.4301,4.68497 z" id="pump_clip_1" />
   </a>
 </svg>

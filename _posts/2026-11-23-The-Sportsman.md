@@ -7,6 +7,7 @@ location: Bishopston
 lat: 51.479293
 lon: -2.586868
 rating: 5
+preview: Upstairs at The Sportsman, tucked behind the pool tables, are two Winmau Diamond Pluses. The sisal looks like the fur on an old cat that can't groom itself any more.
 ---
 
 Not to be confused with [Sportsmans](https://www.bristolcountysportsclub.co.uk/), The Sportsman is located next to the Seat Unique Stadium. It is sort of two pubs in one, with [The Annexe](https://www.guerrillapubs.co.uk/the-annexe) located out the back, which is a pub in its own right. Both are owned by the [Guerrilla Pub Company](https://www.guerrillapubs.co.uk/), but have definitely had less TLC than the other establishments I've been to. Whereas The Annexe is cask-beer-focused, The Sportsman mostly has eyes for pool. There are some tellies showing sports, a long double-sided bar, but mostly rows and rows of pool tables. Upstairs, tucked behind just three more pool tables, there are a couple of dartboards. We grabbed a couple of pints of cask Arbor and headed up for a throw.

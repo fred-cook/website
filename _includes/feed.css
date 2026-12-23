@@ -1,0 +1,39 @@
+@media (width < 48em) {
+  .feed-page .sidebar { padding: 1rem 0 .6rem; }
+  .feed-page .sidebar-about h1 { font-size: 2rem; margin: 0; }
+  .feed-page .sidebar-about .lead { font-size: .85rem; margin: .2rem 0 .45rem; }
+  .feed-page .sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    font-size: .83rem;
+  }
+  .feed-page .sidebar-nav-item { padding: .45rem 0; }
+  .feed-page .sidebar-nav-item[href="/"] { display: none; }
+  .feed-page .content { padding-block: 1.5rem 2.5rem; }
+}
+
+.post-feed { color: #30271e; }
+.post-feed h2 { font-size: 1.85rem; margin: .4rem 0 .15rem; }
+.post-feed h2 a, .post-feed .recent-post { color: inherit; }
+.post-meta, .pub-location, .recent-post small { color: #695942; font-size: .85rem; }
+.board-photo { display: block; background: center / cover no-repeat; border-radius: .5rem; }
+.post-feed article .board-photo { aspect-ratio: 3/2; margin: 1rem 0; }
+.post-feed article p { line-height: 1.55; }
+.post-feed .feed-link { color: #774323; font-weight: bold; display: inline-block; padding: .5rem 0; }
+.post-feed .recent-heading { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+.recent-post {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  border-top: 1px solid #ded6ca;
+  padding: .85rem 0;
+  font-weight: bold;
+}
+.recent-post small { display: block; margin-top: .25rem; font-weight: normal; }
+.post-emoji {
+  flex: 0 0 2.5rem;
+  text-align: center;
+  font-size: 1.8rem;
+  line-height: 1;
+}

@@ -17,18 +17,25 @@
   .pub {
     display: flex;
     position: relative;
+    overflow: hidden;
     align-items: flex-end;
     min-height: 100vh;
     min-height: 100dvh;
     padding: 16px;
-    background: #201914 url("/images/background.svg") center / contain no-repeat;
+    background: #201914;
   }
 
   .pub-links {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Zoom 12% beyond cover, capped by the dartboard at left and the boards above. */
+    width: clamp(112vw, 168dvh, 133vw);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    max-width: 240dvh;
+    background: url("/images/background_2_optimised.svg") center / contain no-repeat;
   }
 
   .pub-links a {
@@ -123,4 +130,19 @@
 
 .pub-links .chalk > text:first-child {
   font-weight: 700;
+}
+
+.pub-links #chalkboard {
+  fill: none;
+}
+
+.pub-links .review-board a {
+  pointer-events: all;
+  stroke: none;
+}
+
+.pub-links .review-board a text {
+  fill: #fff9e9;
+  fill-opacity: .95;
+  pointer-events: none;
 }

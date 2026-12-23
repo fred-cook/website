@@ -3,6 +3,8 @@ name: Build and Deploy Jekyll to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,6 +22,28 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Restore last successful club entries
+        uses: actions/cache/restore@v4
+        with:
+          path: _data/clubs.json
+          key: clubs-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            clubs-v1-
+
+      - name: Refresh Book Club and Film Club
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          python3 -m pip install beautifulsoup4==4.13.5
+          python3 .github/scripts/update_clubs.py
+
+      - name: Save club entries for future builds
+        if: github.event_name != 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: _data/clubs.json
+          key: clubs-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
