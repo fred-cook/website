@@ -46,13 +46,13 @@ The oche was very hard to make out, it seemed to have been cut into the carpet w
 As I said at the start, it’s not my go-to sort of pub. However, I did have a great evening playing darts, chatting nonsense with a mate and drinking some very reasonably priced pints.
 
 {% include figure.html
-src="/images/the-brunel/fred.gif"
-alt="A gif of me throwing arrows"
+src="/images/the-brunel/fred.webp"
+alt="Me throwing darts"
 caption="Me throwing, very poor follow through, too much body movement: 3/10"
 %}
 
 {% include figure.html
-src="/images/the-brunel/tim.gif"
-alt="A gif of Tim throwing arrows"
+src="/images/the-brunel/tim.webp"
+alt="Tim throwing darts"
 caption="Tim throwing arrows, solid as a rock: 8/10"
 %}

@@ -1,4 +1,5 @@
 <figure>
-  <img src="{{ include.src }}" alt="{{ include.alt }}">
+  <img src="{{ include.src }}" alt="{{ include.alt }}"{% if has_figure %} loading="lazy"{% endif %}>
   <figcaption>{{ include.caption }}</figcaption>
 </figure>
+{% assign has_figure = true %}
