@@ -1,5 +1,7 @@
 ---
 layout: dartboard_review
+bristol: true
+archived: true
 title: 🍏 Pub Dartboard Review - The Cider Press
 tags: darts pub dartboard-review
 pub: The Cider Press

@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: true
 title: 🛳️ Pub Dartboard Review - The Ship Inn
 tags: darts pub dartboard-review
 pub: The Ship Inn

@@ -1,0 +1,53 @@
+---
+layout: darts
+title: Bristol Dartboard League
+---
+{% assign league = site.posts | where: "layout", "dartboard_review" | where: "bristol", true | where_exp: "post", "post.archived != true" | sort: "rating" | reverse %}
+<p>I'm scoring the dartboard set-up out of ten. The beer, the decor and the quality of my darts don't count.</p>
+<div class="darts-tools">
+  <span><strong>{{ league.size }}</strong> reviewed · <a href="/darts/map/">{{ site.data.unreviewed_pubs.size }} unreviewed</a></span>
+  <label hidden id="sort-label">Sort by
+    <select id="league-sort">
+      <option value="rating">Rating</option>
+      <option value="area">Area</option>
+      <option value="date">Newest first</option>
+    </select>
+  </label>
+</div>
+<table class="league" aria-label="Bristol dartboard rankings">
+  <thead><tr><th>Pos</th><th>Pub</th><th>Score</th><th>Map</th></tr></thead>
+  <tbody>
+    {% for review in league %}
+      {% if review.rating != previous %}
+        {% assign rank = forloop.index %}
+        {% assign tied = league | where: 'rating', review.rating | size %}
+      {% endif %}
+      {% assign previous = review.rating %}
+      <tr data-area="{{ review.location | escape }}" data-date="{{ review.date | date: '%s' }}">
+        <td>{{ rank }}{% if tied > 1 %}={% endif %}</td>
+        <td><a href="{{ review.url }}">{{ review.pub | escape }}</a>
+          <small>{{ review.location | escape }} · {{ review.date | date: "%-d %b %Y" }}</small>
+        </td>
+        <td>{{ review.rating }}/10</td>
+        <td>{% if review.lat and review.lon %}
+          <a class="pin" href="/darts/map/#{{ review.slug }}" aria-label="Show {{ review.pub | escape }} on map">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10 22S2 14 2 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="10" cy="9" r="3"/>
+            </svg>
+          </a>
+        {% endif %}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<script>
+  const standings = document.querySelector('.league tbody');
+  const ranked = Array.from(standings.rows);
+  document.querySelector('#sort-label').hidden = false;
+  document.querySelector('#league-sort').addEventListener('change', event => {
+    const rows = ranked.slice();
+    if (event.target.value === 'area') rows.sort((a,b) => a.dataset.area.localeCompare(b.dataset.area));
+    if (event.target.value === 'date') rows.sort((a,b) => b.dataset.date - a.dataset.date);
+    standings.append(...rows);
+  });
+</script>

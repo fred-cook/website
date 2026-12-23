@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: true
 title: ☀️ Pub Dartboard Review - The Two Suns
 tags: darts pub dartboard-review
 pub: The Two Suns

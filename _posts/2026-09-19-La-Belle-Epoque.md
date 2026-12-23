@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: false
 title: 🪭 Pub Dartboard Review - La Belle Époque
 tags: darts pub dartboard-review
 pub: La Belle Époque

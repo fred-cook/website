@@ -1,0 +1,8 @@
+---
+layout: darts
+title: Away days
+permalink: /darts/away/
+---
+<p>Dartboards I've played on outside Bristol.</p>
+{% assign reviews = site.posts | where: "layout", "dartboard_review" | where: "bristol", false %}
+{% include review-list.html %}

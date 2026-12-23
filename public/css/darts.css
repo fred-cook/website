@@ -1,0 +1,138 @@
+@font-face {
+  font-family: "Cabin Sketch";
+  src: url("/public/fonts/CabinSketch-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --felt: #143e33;
+  --cream: #fff9e7;
+  --gold: #ffdc87;
+  --line: #d9d6c8;
+}
+
+.content { padding-top: 2rem; }
+.darts { color: #25372e; }
+.darts a, .league a { color: var(--felt); }
+.scoreboard, .darts-nav {
+  background: var(--felt);
+  color: var(--cream);
+  border-radius: .35rem;
+  text-align: center;
+}
+.scoreboard {
+  padding: 1.3rem .6rem .45rem;
+  box-shadow: inset 0 0 0 4px var(--felt), inset 0 0 0 5px #ffffff50;
+  margin-bottom: 1.2rem;
+}
+.scoreboard span {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--gold);
+}
+.scoreboard h1 {
+  margin: .25rem 0 .8rem;
+  font: 700 clamp(2rem, 4vw, 2.7rem)/1.1 "Cabin Sketch", serif;
+  color: inherit;
+}
+.scoreboard .darts-nav { border-top: 1px solid #ffffff40; border-radius: 0; }
+.darts-nav { display: grid; grid-template-columns: repeat(4, 1fr); padding: .35rem; }
+.darts-nav a {
+  display: grid;
+  place-items: center;
+  font-size: .78rem;
+  padding: .55rem .15rem;
+  color: var(--cream);
+  border-radius: .2rem;
+}
+.darts-nav a[aria-current], .darts-nav a:hover {
+  color: var(--felt);
+  background: var(--gold);
+  text-decoration: none;
+}
+.darts p { font-size: .9rem; }
+.darts p a, .darts-tools a { text-decoration: underline; }
+.darts-tools, .map-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  font-size: .78rem;
+  margin: 1rem 0;
+}
+.darts-tools { justify-content: space-between; }
+.darts-tools button, .darts-tools select {
+  font: inherit;
+  background: white;
+  color: var(--felt);
+  padding: .45rem;
+  border: 1px solid #889b90;
+  border-radius: .25rem;
+  cursor: pointer;
+}
+#map-filters { align-items: end; justify-content: start; }
+#map-filters select { display: block; margin-top: .2rem; }
+#locate { background: var(--felt); color: white; }
+.league { font-size: .9rem; border: none; }
+.league th, .league td {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: .55rem .4rem;
+  text-align: center;
+}
+.league th { background: var(--felt); color: var(--cream); font-size: .75rem; }
+.league :is(th,td):nth-child(2) { text-align: left; width: 100%; }
+.league tbody tr:nth-child(odd) td { background: #faf8f0; }
+.league td:nth-child(3), .league a { font-weight: 700; }
+.league td:nth-child(3) { white-space: nowrap; }
+.darts small { display: block; font-size: .75rem; color: #596456; font-weight: 400; margin-top: .2rem; }
+.pin { display: grid; place-items: center; min-height: 42px; min-width: 38px; }
+.review-list { list-style: none; padding: 0; }
+.review-list a {
+  display: flex;
+  gap: .75rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+#map { height: clamp(320px, 60vh, 650px); margin-bottom: 1rem; isolation: isolate; }
+.review #map { height: 350px; }
+.score-marker, #map .score-marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--felt);
+  color: white;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px #0006;
+  font: bold 14px/1 sans-serif;
+}
+.score-marker.pending { background: #565961; }
+.map-key output { margin-left: auto; }
+#map .leaflet-popup-content img { margin: .4rem 0; width: 180px; height: 120px; object-fit: cover; }
+#map .leaflet-tile { border-radius: 0; margin: 0; }
+#location-message:empty { display: none; }
+
+@media (min-width: 48em) {
+  .content:has(.darts) { max-width: 48rem; }
+}
+@media (max-width: 47.99em) {
+  .sidebar { padding: 1rem 0; }
+  .sidebar-about h1 { font-size: 1.7rem; margin: 0; }
+  .sidebar-about .lead { display: none; }
+  .sidebar-nav { margin: .5rem 0 0; font-size: .8rem; }
+  .sidebar-nav-item { display: inline-block; padding: .15rem .35rem; }
+  .content { padding-top: 1rem; }
+}
+@media (max-width: 34em) {
+  .darts-nav { grid-template-columns: repeat(2, 1fr); }
+  .league { font-size: .8rem; }
+  .league td, .league th { padding: .5rem .2rem; }
+  .league small { font-size: .68rem; }
+}

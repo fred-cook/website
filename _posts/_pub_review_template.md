@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: true
 title: 🏰 Pub Dartboard Review - <pub name>
 tags: darts pub dartboard-review
 pub: <pub name>

@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: false
 title: 🗻 Pub Dartboard Review - Padarn Hotel Sports Bar
 tags: darts pub dartboard-review
 pub: Padarn Hotel Sports Bar

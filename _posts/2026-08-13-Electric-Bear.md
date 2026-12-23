@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: false
 title: 🐻 Pub Dartboard Review - Electric Bear
 tags: darts pub dartboard-review
 pub: Electric Bear
