@@ -3,31 +3,9 @@ layout: default
 title: Home
 ---
 
-<main class="pub" aria-label="Fred Cook’s pub">
+<section class="pub" aria-label="Fred Cook’s pub">
   {% include pub-links.html %}
-</main>
+</section>
 <script defer src="/public/js/pub.js"></script>
 
-<main class="mobile-pub">
-  <h1>Fred Cook’s pub</h1>
-  {% assign latest = site.posts.first %}
-  {% if latest %}
-    <a href="{{ latest.url }}">
-      <small>Latest post · {{ latest.date | date: "%-d %b %Y" }}</small>
-      {{ latest.title | escape }}
-    </a>
-  {% endif %}
-  <a href="/darts/"><small>Pub darts</small>Bristol Dartboard League</a>
-  {% if site.data.clubs.book.title %}
-    <a href="https://app.thestorygraph.com/profile/fuverdred">
-      <small>Currently reading</small>
-      {{ site.data.clubs.book.title | escape }} · {{ site.data.clubs.book.detail | escape }}
-    </a>
-  {% endif %}
-  {% if site.data.clubs.film.title %}
-    <a href="https://letterboxd.com/fuverdred/">
-      <small>Last watched</small>
-      {{ site.data.clubs.film.title | escape }} ({{ site.data.clubs.film.detail | escape }})
-    </a>
-  {% endif %}
-</main>
+{% include blog.html %}
