@@ -2,8 +2,48 @@
   display: none;
 }
 
+@media (width < 48em) {
+  .pub-home .content { padding: 0; max-width: none; }
+  .pub-home { background: #fffaf0; }
+  .mobile-pub::before {
+    content: "";
+    display: block;
+    height: min(55vw, 32vh);
+    background: #29231e url("/images/background_2_optimised.svg") center 42% / cover;
+  }
+  .mobile-pub h1 {
+    margin: 0;
+    background: #143e33;
+    padding: .8rem 1rem;
+    color: #fff8ea;
+    font-size: 1.35rem;
+  }
+  .mobile-pub a {
+    position: relative;
+    display: block;
+    margin-inline: 1rem;
+    padding: .9rem 1.5rem .9rem 0;
+    color: #30271e;
+    font-weight: 600;
+    border-bottom: 1px solid #ded6ca;
+  }
+  .mobile-pub small {
+    display: block;
+    margin-bottom: .2rem;
+    color: #695942;
+    font-weight: 400;
+  }
+  .mobile-pub a::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+  }
+}
+
 @media (min-width: 48em) {
-  .pub-home .mobile-blog {
+  .pub-home .mobile-pub {
     display: none;
   }
 
