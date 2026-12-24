@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: true
 title: 👊 Pub Dartboard Review - The Duke of York
 tags: darts pub dartboard-review
 pub: The Duke of York

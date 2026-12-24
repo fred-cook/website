@@ -57,3 +57,17 @@ Aenean lacinia bibendum nulla sed consectetur. Etiam porta sem malesuada magna m
 Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Nullam quis risus eget urna mollis ornare vel eu leo.
 
 
+
+## Pub dartboard reviews
+
+Copy `_posts/_pub_review_template.md` to a dated post. Set `bristol: true`
+for the Bristol league and map or `bristol: false` for Away Days. Use a
+numeric rating out of ten, a neighbourhood or town in `location`, and
+decimal coordinates in `lat` and `lon`. The blog and map look for a photo
+named `board.jpg`, `dartboard.jpg` or `board-close.jpg` in the post.
+
+Keep Bristol boards awaiting review in `_data/unreviewed_pubs.yml`. Each
+entry needs a name, lat and lon. Add `area` for the neighbourhood filter
+and `notes` for the popup if known. Remove the entry when publishing the
+review. To retire a Bristol pub from the league and map while preserving
+its review, add `archived: true` to the post.

@@ -1,0 +1,12 @@
+<ol class="review-list">
+  {% for review in reviews %}
+    <li>
+      <a href="{{ review.url }}">
+        <span>{% if include.emojis %}<span aria-hidden="true">{{ review.title | split: " " | first | escape }}</span> {% endif %}{{ review.pub | escape }}{% if review.archived %} (archived){% endif %}
+          <small>{{ review.location | escape }} · {{ review.date | date: "%-d %b %Y" }}</small>
+        </span>
+        <strong>{{ review.rating }}/10</strong>
+      </a>
+    </li>
+  {% endfor %}
+</ol>

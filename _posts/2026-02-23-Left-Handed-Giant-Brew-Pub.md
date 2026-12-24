@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: true
 title: 👈 Pub Dartboard Review - Left Handed Giant
 tags: darts pub dartboard-review
 pub: Left Handed Giant Brew Pub

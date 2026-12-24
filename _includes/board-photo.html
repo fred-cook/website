@@ -1,0 +1,10 @@
+{% assign board = nil %}
+{% assign images = include.review.content | split: '<img src="' %}
+{% for image in images offset:1 %}
+  {% assign src = image | split: '"' | first %}
+  {% assign filename = src | split: '/' | last | downcase %}
+  {% if filename == 'board.jpg' or filename == 'dartboard.jpg' or filename == 'board-close.jpg' %}
+    {% assign board = src %}
+    {% break %}
+  {% endif %}
+{% endfor %}

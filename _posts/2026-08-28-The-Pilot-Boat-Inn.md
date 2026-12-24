@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: false
 title: 🛥️ Pub Dartboard Review - The Pilot Boat Inn
 tags: darts pub dartboard-review
 pub: The Pilot Boat Inn

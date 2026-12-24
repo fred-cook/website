@@ -1,37 +1,16 @@
 ---
 layout: default
 ---
-
-<link rel="stylesheet" href="/css/review.css">
-
-</head>
-
-<body>
-
 <article class="review">
-
-<header class="review-header">
-
-<h1>{{ page.title }}</h1>
-
-<p class="review-date">
-  {{ page.date | date: "%-d %B %Y" }}
-</p>
-
-</header>
-
-<section class="review-content">
-{{ content }}
-</section>
-
-<div class="review-stats">
-    <h2>Final rating: {{ page.rating }}</h2>
-    <i style="font-size: 0.5em; color: #555;">The rating relates only to the dartboard set-up, not the pub as a whole.</i>
-</div>
-
-{% include map.html %}
-
+  {% include darts-nav.html %}
+  <header>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.date | date: "%-d %B %Y" }} · {{ page.location | escape }}</p>
+  </header>
+  {{ content }}
+  <h2>Final rating: {{ page.rating }}/10</h2>
+  <p><small>This rating is only for the dartboard set-up and doesn't reflect on the pub as a whole.</small></p>
+  {% if page.lat and page.lon %}
+    {% include map.html %}
+  {% endif %}
 </article>
-
-</body>
-</html>

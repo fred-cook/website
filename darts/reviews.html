@@ -1,0 +1,7 @@
+---
+layout: darts
+title: All reviews
+permalink: /darts/reviews/
+---
+{% assign reviews = site.posts | where: "layout", "dartboard_review" %}
+{% include review-list.html emojis=true %}

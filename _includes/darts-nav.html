@@ -1,0 +1,8 @@
+<nav class="darts-nav" aria-label="Pub dartboard reviews">
+  {% assign sections = "League table|Map|All reviews|Away days" | split: "|" %}
+  {% assign paths = "/darts/|/darts/map/|/darts/reviews/|/darts/away/" | split: "|" %}
+  {% for label in sections %}
+    {% assign path = paths[forloop.index0] %}
+    <a href="{{ path }}"{% if page.url == path %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>

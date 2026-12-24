@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: true
 title: 🎠 Pub Dartboard Review - The White Horse
 tags: darts pub dartboard-review
 pub: The White Horse

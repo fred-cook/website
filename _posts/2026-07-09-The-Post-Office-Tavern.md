@@ -1,5 +1,6 @@
 ---
 layout: dartboard_review
+bristol: true
 title: 📮 Pub Dartboard Review - The Post Office Tavern
 tags: darts pub dartboard-review
 pub: The Post Office Tavern
