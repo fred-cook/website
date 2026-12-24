@@ -37,6 +37,10 @@
   font: 700 clamp(2rem, 4vw, 2.7rem)/1.1 "Cabin Sketch", serif;
   color: inherit;
 }
+.scoreboard .league-title {
+  font-family: inherit;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+}
 .scoreboard .darts-nav { border-top: 1px solid #ffffff40; border-radius: 0; }
 .darts-nav { display: grid; grid-template-columns: repeat(4, 1fr); padding: .35rem; }
 .darts-nav a {
@@ -101,19 +105,24 @@
 }
 #map { height: clamp(320px, 60vh, 650px); margin-bottom: 1rem; isolation: isolate; }
 .review #map { height: 350px; }
-.score-marker, #map .score-marker {
+#map .score-marker {
   display: grid;
   place-items: center;
   width: 28px;
   height: 28px;
-  background: var(--felt);
   color: white;
   border-radius: 50%;
   border: 2px solid white;
   box-shadow: 0 1px 4px #0006;
   font: bold 14px/1 sans-serif;
 }
-.score-marker.pending { background: #565961; }
+#map .score-marker.low { background: #b6def9; color: #102d4c; }
+#map .score-marker.mid { background: #346fa6; }
+#map .score-marker.high { background: #123c70; }
+.map-key img { display: inline-block; width: 25px; height: 25px; margin: 0; vertical-align: middle; }
+.map-key label { cursor: pointer; }
+.map-key input { accent-color: var(--felt); vertical-align: middle; }
+#map img.leaflet-marker-icon { border-radius: 0; }
 .map-key output { margin-left: auto; }
 #map .leaflet-popup-content img { margin: .4rem 0; width: 180px; height: 120px; object-fit: cover; }
 #map .leaflet-tile { border-radius: 0; margin: 0; }

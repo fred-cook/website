@@ -9,16 +9,32 @@
   }).addTo(map);
 
   const markers = L.featureGroup().addTo(map);
+  const toggle = document.querySelector('#show-scores');
+  const pubIcon = type => L.icon({
+    iconUrl: '/images/' + type + '_icon.svg',
+    iconSize: [25, 25], popupAnchor: [0, -13]
+  });
+  const reviewed = pubIcon('reviewed');
+  const pending = pubIcon('unreviewed');
+
+  function markerIcon(score) {
+    if (!score) return pending;
+    if (!toggle?.checked) return reviewed;
+    const shade = score >= 8 ? 'high' : score >= 5 ? 'mid' : 'low';
+    return L.divIcon({
+      className: 'score-marker ' + shade,
+      html: score, iconSize: [28, 28], popupAnchor: [0, -14]
+    });
+  }
+
   const pubs = [...document.querySelector('#pub-data').content.children].map(popup => {
     const { lat, lon, score, area, id } = popup.dataset;
     const name = popup.querySelector('strong').textContent;
     const marker = L.marker([lat, lon], {
       title: name + (score ? ' – ' + score + '/10' : ' – unreviewed'),
       zIndexOffset: score ? 1000 : 0,
-      icon: L.divIcon({
-        className: score ? 'score-marker' : 'score-marker pending',
-        html: score || '?', iconSize: [28, 28], popupAnchor: [0, -14]
-      })
+      alt: name,
+      icon: markerIcon(score)
     });
     marker.bindPopup(() => {
       const image = popup.querySelector('img');
@@ -57,6 +73,18 @@
 
   showPubs(filters ? location.hash.slice(1) : container.dataset.focus);
   if (!filters) return;
+
+  function updateKey() {
+    document.querySelector('#reviewed-key').hidden = toggle.checked;
+    document.querySelector('#score-key').hidden = !toggle.checked;
+  }
+  updateKey();
+  toggle.addEventListener('change', () => {
+    updateKey();
+    for (const pub of pubs) {
+      if (pub.score) pub.marker.setIcon(markerIcon(pub.score));
+    }
+  });
 
   const message = document.querySelector('#location-message');
   function update() {

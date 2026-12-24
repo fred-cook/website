@@ -4,7 +4,7 @@ layout: default
 <main class="darts">
   <header class="scoreboard">
     <span>Pub dartboard reviews</span>
-    <h1>{{ page.title }}</h1>
+    <h1{% if page.url == '/darts/' %} class="league-title"{% endif %}>{{ page.title }}</h1>
     {% include darts-nav.html %}
   </header>
   {{ content }}

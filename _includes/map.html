@@ -27,8 +27,10 @@
   <button type="button" id="locate">Locate me</button>
 </form>
 <div class="map-key">
-  <span class="score-marker">8</span> Score /10
-  <span class="score-marker pending">?</span> Unreviewed
+  <label><input type="checkbox" id="show-scores"> Show scores</label>
+  <span id="reviewed-key"><img src="/images/reviewed_icon.svg" alt=""> Reviewed</span>
+  <span id="score-key" hidden>Score /10 · darker blue for higher scores</span>
+  <span><img src="/images/unreviewed_icon.svg" alt=""> Unreviewed</span>
   <output id="matches" aria-live="polite"></output>
 </div>
 <p id="location-message" role="status"></p>
