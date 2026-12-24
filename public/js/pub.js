@@ -2,7 +2,6 @@
   const links = [...document.querySelectorAll('.pub-links a')];
   // Keep the inline shapes as fallbacks for missing IDs and disabled JavaScript.
   const overlay = document.querySelector('.pub-links');
-  const desktop = matchMedia('(min-width: 48em)');
 
   function fitLine(line, width) {
     line.removeAttribute('textLength');
@@ -36,7 +35,6 @@
   }
 
   function fitChalk() {
-    if (!desktop.matches) return;
     for (const board of overlay.querySelectorAll('.chalk')) {
       const shape = board.previousElementSibling;
       const bounds = shape.getBBox();
@@ -52,11 +50,8 @@
   }
 
   document.fonts.ready.then(fitChalk);
-  desktop.addEventListener('change', fitChalk);
 
   async function syncShapes() {
-    if (!desktop.matches) return;
-    desktop.removeEventListener('change', loadShapes);
     const response = await fetch('/images/background_2_optimised.svg');
     if (!response.ok) throw new Error(response.statusText);
     const art = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
@@ -88,7 +83,6 @@
   function loadShapes() {
     syncShapes().then(fitChalk).catch(error => console.warn('Using fallback pub shapes', error));
   }
-  desktop.addEventListener('change', loadShapes);
   loadShapes();
 
   const enabled = matchMedia('(min-width: 48em) and (prefers-reduced-motion: no-preference)');

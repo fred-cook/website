@@ -1,18 +1,3 @@
-@media (width < 48em) {
-  .feed-page .sidebar { padding: 1rem 0 .6rem; }
-  .feed-page .sidebar-about h1 { font-size: 2rem; margin: 0; }
-  .feed-page .sidebar-about .lead { font-size: .85rem; margin: .2rem 0 .45rem; }
-  .feed-page .sidebar-nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 0;
-    font-size: .83rem;
-  }
-  .feed-page .sidebar-nav-item { padding: .45rem 0; }
-  .feed-page .sidebar-nav-item[href="/"] { display: none; }
-  .feed-page .content { padding-block: 1.5rem 2.5rem; }
-}
-
 .post-feed { color: #30271e; }
 .post-feed h2 { font-size: 1.85rem; margin: .4rem 0 .15rem; }
 .post-feed h2 a, .post-feed .recent-post { color: inherit; }

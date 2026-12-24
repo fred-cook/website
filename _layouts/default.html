@@ -5,7 +5,7 @@
 
   <script src="{{ '/public/js/external_links.js' | relative_url }}"></script>
 
-  <body{% if page.url == '/' %} class="pub-home feed-page"{% elsif page.url == '/blog/' %} class="feed-page"{% endif %}>
+  <body{% if page.url == '/' %} class="pub-home"{% endif %}>
 
     {% include sidebar.html %}
 
