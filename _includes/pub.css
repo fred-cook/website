@@ -3,7 +3,6 @@
 }
 
 @media (min-width: 48em) {
-  .pub-home .sidebar,
   .pub-home .mobile-blog {
     display: none;
   }
@@ -73,37 +72,22 @@
     }
   }
 
-  .pub nav {
-    position: relative;
-    display: flex;
+  .pub-home .sidebar {
+    position: absolute;
+    inset: auto auto 16px 16px;
+    z-index: 1;
+    display: block;
+    padding: 0;
+    width: auto;
     background: #211c18;
     border: 1px solid #bca47a;
     border-radius: 5px;
     box-shadow: 0 2px 6px #0006;
   }
-
-  .pub nav a {
-    padding: 0 12px;
-    font-size: 15px;
-    line-height: 44px;
-    color: #fff5df;
-  }
-
-  .pub nav a:first-child {
-    font-weight: 700;
-    border-right: 1px solid #bca47a;
-  }
-
-  .pub nav a:hover,
-  .pub nav a:focus-visible {
-    background: #594637;
-    text-decoration: underline;
-  }
-
-  .pub nav a:focus-visible {
-    outline: 2px solid #ffe19c;
-    outline-offset: -3px;
-  }
+  .pub-home .sidebar > :not(.primary-nav) { display: none; }
+  .pub-home .primary-nav { display: flex; font-size: 15px; }
+  .pub-home .primary-nav a { padding-inline: 12px; }
+  .pub-home .primary-nav a:hover { background: #594637; }
 }
 
 @font-face {

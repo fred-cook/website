@@ -12,7 +12,6 @@
   --line: #d9d6c8;
 }
 
-.content { padding-top: 2rem; }
 .darts { color: #25372e; }
 .darts a, .league a { color: var(--felt); }
 .scoreboard, .darts-nav {
@@ -130,14 +129,6 @@
 
 @media (min-width: 48em) {
   .content:has(.darts) { max-width: 48rem; }
-}
-@media (max-width: 47.99em) {
-  .sidebar { padding: 1rem 0; }
-  .sidebar-about h1 { font-size: 1.7rem; margin: 0; }
-  .sidebar-about .lead { display: none; }
-  .sidebar-nav { margin: .5rem 0 0; font-size: .8rem; }
-  .sidebar-nav-item { display: inline-block; padding: .15rem .35rem; }
-  .content { padding-top: 1rem; }
 }
 @media (max-width: 34em) {
   .darts-nav { grid-template-columns: repeat(2, 1fr); }

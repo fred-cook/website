@@ -1,37 +1,31 @@
-<div class="sidebar">
-  <div class="container sidebar-sticky">
-    <div class="sidebar-about">
-      <h1>
-        <a href="{{ site.baseurl }}">
-          {{ site.title }}
-        </a>
-      </h1>
-      <p class="lead">fred@fredcook.co.uk</p>
-    </div>
+{% assign section = page.url %}
+{% if page.layout == 'dartboard_review' or page.layout == 'darts' %}
+  {% assign section = '/darts/' %}
+{% elsif page.layout == 'post' %}
+  {% assign section = '/blog/' %}
+{% endif %}
 
-    <nav class="sidebar-nav">
-      <a class="sidebar-nav-item{% if page.url == site.baseurl %} active{% endif %}" href="{{ site.baseurl }}">Home</a>
+{% capture extras %}
+  <nav aria-label="More pages">
+    <a href="/lads.html"{% if page.url == '/lads.html' %} aria-current="page"{% endif %}>Orange Lad</a>
+    <a href="/commuter.html"{% if page.url == '/commuter.html' %} aria-current="page"{% endif %}>My bike</a>
+  </nav>
+  <nav aria-label="Contact and social profiles">
+    <a href="mailto:fred@fredcook.co.uk">fred@fredcook.co.uk</a>
+    <a href="https://github.com/fred-cook/">GitHub</a>
+    <a href="https://bsky.app/profile/fredcook.co.uk">Bluesky</a>
+    <a href="https://letterboxd.com/fuverdred/">Letterboxd</a>
+  </nav>
+{% endcapture %}
 
-      <a class="sidebar-nav-item" href="/darts/">Pub darts</a>
-
-      {% comment %}
-        The code below dynamically generates a sidebar nav of pages with
-        `layout: page` in the front-matter. See readme for usage.
-      {% endcomment %}
-
-      {% assign pages_list = site.pages %}
-      {% for node in pages_list %}
-        {% if node.title != null %}
-          {% if node.layout == "page" %}
-            <a class="sidebar-nav-item{% if page.url == node.url %} active{% endif %}" href="{{ node.url }}">{{ node.title }}</a>
-          {% endif %}
-        {% endif %}
-      {% endfor %}
-
-      <a class="sidebar-nav-item" href="https://github.com/fred-cook/">Github</a>
-      <a class="sidebar-nav-item" href="https://bsky.app/profile/fredcook.co.uk">Bluesky</a>
-      <a class="sidebar-nav-item" href="https://letterboxd.com/fuverdred/">Letterboxd</a>
-    </nav>
-
-  </div>
-</div>
+<header class="sidebar">
+  <a class="site-name" href="/">{{ site.title }}</a>
+  <nav class="primary-nav" aria-label="Main">
+    {% for item in site.data.navigation %}
+      <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif section == item.url %} aria-current="true"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+  <div class="sidebar-extra">{{ extras }}</div>
+  <button class="more-button" popovertarget="more-links">More <span aria-hidden="true">▾</span></button>
+  <div id="more-links" popover>{{ extras }}</div>
+</header>
