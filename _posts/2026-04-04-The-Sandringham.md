@@ -2,7 +2,7 @@
 layout: dartboard_review
 bristol: true
 title: 🏰 Pub Dartboard Review - The Sandringham
-tags: darts pub dartboard-review
+tags: darts pub dartboard-review bass
 pub: The Sandringham
 location: Brislington
 lat: 51.440920

@@ -2,7 +2,7 @@
 layout: dartboard_review
 bristol: true
 title: 📮 Pub Dartboard Review - The Post Office Tavern
-tags: darts pub dartboard-review
+tags: darts pub dartboard-review bass
 pub: The Post Office Tavern
 location: Westbury
 lat: 51.490977
