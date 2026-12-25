@@ -20,7 +20,7 @@
       </article>
     {% else %}
       {% if forloop.index == 2 %}
-        <h2 class="recent-heading">Earlier posts</h2>
+        <div class="recent-heading"><h2>Earlier posts</h2><a href="/archive.html">Filter by tag</a></div>
       {% endif %}
       {% assign emoji = post.title | split: ' ' | first %}
       {% assign title = post.title | remove_first: emoji | strip %}
