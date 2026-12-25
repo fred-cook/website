@@ -1,27 +1,38 @@
 ---
 layout: page
-title: "Archive"
+title: Archive
 permalink: /archive.html
 ---
 
-<div id="tags-list">
-{% for tag in site.tags %}
-  {% assign tag_name = tag | first %}
-  {% assign tag_name_pretty = tag_name | replace: "_", " " | capitalize %}
-  <div class="tag-list">
-    <h3 id="{{ tag_name | slugify }}" class="post-list-heading line-bottom"> {{ tag_name }}: </h3>
-    <ul class="post-list post-list-narrow">
-     {% for post in site.tags[tag_name] %}
-     <li>
-       {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-       <b>
-         <a href="{{ post.url | relative_url }}">
-           {{ post.title | escape }}
-         </a>
-       </b> - <i>{{ post.date | date: date_format }}</i>
-     </li>
-     {% endfor %}
+{% capture order %}{% for pair in site.data.archive_tags %}{{ pair[0] }}|{% endfor %}{% for pair in site.tags %}{{ pair[0] }}|{% endfor %}{% endcapture %}
+{% assign ordered = order | split: "|" | uniq %}
+<nav class="archive-tags" aria-label="Filter posts by tag" hidden>
+  <a href="#all" aria-current="true">All posts</a>
+  {% for tag in ordered %}
+    {% if site.tags[tag] %}
+      <a href="#{{ tag | slugify }}">{{ site.data.archive_tags[tag] | default: tag | escape }}</a>
+    {% endif %}
+  {% endfor %}
+</nav>
+<p class="archive-count" role="status">{{ site.posts.size }} posts</p>
+
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+  <section class="archive-year">
+    <h2>{{ year.name }}</h2>
+    <ul>
+      {% for post in year.items %}
+        <li data-tags="{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}">
+          <a href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d %b" }}</time>
+            {% assign emoji = post.title | split: " " | first %}
+            {% assign title = post.title | remove_first: emoji | strip %}
+            <span aria-hidden="true">{{ emoji | escape }}</span>
+            <span>{{ post.pub | default: title | escape }}{% if post.pub %} <small>· {{ post.location | escape }}</small>{% endif %}</span>
+          </a>
+        </li>
+      {% endfor %}
     </ul>
-  </div>
+  </section>
 {% endfor %}
-</div>
+<script defer src="/public/js/archive.js"></script>

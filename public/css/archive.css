@@ -1,0 +1,42 @@
+.archive-tags:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 1rem 0;
+}
+.archive-tags a {
+  padding: .45rem .65rem;
+  border-radius: .3rem;
+  background: #f4f0e8;
+  color: #493725;
+  font-size: .8rem;
+}
+.archive-tags a[aria-current] {
+  background: #143e33;
+  color: #fff9e7;
+  font-weight: bold;
+}
+.archive-count, .archive-year time, .archive-year small {
+  color: #695942;
+  font-size: .8rem;
+  font-weight: normal;
+}
+.archive-year h2 {
+  font-size: 1.25rem;
+  color: #143e33;
+  border-bottom: 2px solid;
+  padding-bottom: .3rem;
+  margin-bottom: 0;
+}
+.archive-year ul { list-style: none; padding: 0; }
+.archive-year a {
+  display: grid;
+  grid-template-columns: auto 1.4rem 1fr;
+  align-items: baseline;
+  gap: .6rem;
+  border-bottom: 1px solid #ded6ca;
+  color: #30271e;
+  font-weight: bold;
+  padding: .65rem 0;
+}
+.archive-year time { white-space: nowrap; }
