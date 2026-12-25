@@ -1,154 +1,204 @@
 - name: "The Crown Tavern"
+  area: Old Market
   lat: 51.4585655
   lon: -2.578709
-  notes: "Raised oche, serves Bass"
+  bass: true
+  notes: "Raised oche"
 - name: "The Swan with Two Necks"
+  area: Old Market
   lat: 51.459065
   lon: -2.579258
 - name: "Sportsman's"
+  area: City Centre
   lat: 51.455664
   lon: -2.59736
   notes: "2 Dartboards"
 - name: "The Ship Inn"
+  area: City Centre
   lat: 51.455738
   lon: -2.598863
   notes: "Dartboard is tucked behind the bar down step"
 - name: "The Ship"
+  area: Redcliffe
   lat: 51.447468
   lon: -2.589054
 - name: "The Cat and Wheel"
+  area: The Arches
   lat: 51.468876
   lon: -2.593115
 - name: "The White Harte"
+  area: Park Row
   lat: 51.455371
   lon: -2.602886
 - name: "The Avon Packet"
+  area: Southville
   lat: 51.445775
   lon: -2.611126
 - name: "The Masonic"
+  area: Bedminster
   lat: 51.44055
   lon: -2.60623
 - name: "The Jolly Colliers"
+  area: Bedminster
   lat: 51.438605
   lon: -2.602898
 - name: "Horse and Jockey"
+  area: St George
   lat: 51.45586
   lon: -2.528644
 - name: "Pied Horse"
+  area: St George
   lat: 51.459785
   lon: -2.537255
 - name: "King William IV"
+  area: Staple Hill
   lat: 51.480866
   lon: -2.503041
 - name: "Supreme Sports Lounge"
+  area: St Philip's
   lat: 51.4476
   lon: -2.56873
   notes: "20+ Dartboards"
 - name: "The Lodekka"
+  area: Brislington
   lat: 51.437248
   lon: -2.55592
 - name: "The Shakespeare"
+  area: Totterdown
   lat: 51.443456
   lon: -2.579839
 - name: "The Victoria"
+  area: St. Werburghs
   lat: 51.470335
   lon: -2.573989
 - name: "The Victoria Inn"
+  area: Westbury-on-Trym
   lat: 51.493786
   lon: -2.614866
 - name: "The Hatchet Inn"
+  area: City Centre
   lat: 51.453912
   lon: -2.600368
 - name: "Shredenhams"
+  area: Broadmead
   lat: 51.458642
   lon: -2.590023
 - name: "The Luckwell"
+  area: Bedminster
   lat: 51.436139
   lon: -2.611404
 - name: "The Coach and Horses"
+  area: Old Market
   lat: 51.45767
   lon: -2.578943
 - name: "Bristol Beer Factory"
+  area: Southville
   lat: 51.442716
   lon: -2.615309
 - name: "The Famous Royal Navy Volunteer"
+  area: Old City
   lat: 51.45172
   lon: -2.59459
   notes: "Dartboard is upstairs in games room"
 - name: "The Chelsea Inn"
+  area: Easton
   lat: 51.464119
   lon: -2.563013
 - name: "The Bulldog"
+  area: Filton
   lat: 51.501628
   lon: -2.569829
 - name: "Volunteer Tavern"
+  area: Old Market
   lat: 51.457677
   lon: -2.582034
   notes: "Dartboard is outdoors"
 - name: "The Essex"
+  area: Kingswood
   lat: 51.462851
   lon: -2.518132
 - name: "The Black Horse"
+  area: Kingswood
   lat: 51.462949
   lon: -2.512261
 - name: "The Kings Head"
+  area: Kingswood
   lat: 51.462818
   lon: -2.516868
 - name: "The Rose and Crown"
+  area: St George
   lat: 51.461968
   lon: -2.523443
 - name: "The Mechanics Arms"
+  area: St George
   lat: 51.46157
   lon: -2.537447
 - name: "The Lord Raglan"
+  area: St George
   lat: 51.457167
   lon: -2.529709
 - name: "The Trooper"
+  area: St George
   lat: 51.452199
   lon: -2.523686
 - name: "The Concorde"
+  area: Stockwood
   lat: 51.411303
   lon: -2.541946
 - name: "The Eastfield"
+  area: Henleaze
   lat: 51.48912
   lon: -2.608559
 - name: "The Shield and Dagger"
+  area: Whitchurch
   lat: 51.405092
   lon: -2.571667
 - name: "The Yeoman"
+  area: Whitchurch
   lat: 51.41349
   lon: -2.559209
 - name: "Whitchurch Folkhouse"
+  area: Whitchurch
   lat: 51.404946
   lon: -2.570804
 - name: "The Old Crow"
+  area: Henbury
   lat: 51.509893
   lon: -2.618837
 - name: "The Avonmouth Tavern"
+  area: Avonmouth
   lat: 51.498191
   lon: -2.697131
 - name: "Miles Arms"
+  area: Avonmouth
   lat: 51.498619
   lon: -2.693943
 - name: "The John Harvey Arms"
+  area: Whitchurch
   lat: 51.404742
   lon: -2.580515
 - name: "Crown Inn"
+  area: Staple Hill
   lat: 51.481101
   lon: -2.5142
 - name: "Allstars Sports Bar"
+  area: Clifton
   lat: 51.455739
   lon: -2.605181
 - name: "The Eastville Club"
+  area: Eastville
   lat: 51.471055
   lon: -2.567238
 - name: "The Good Intent"
+  area: Broomhill
   lat: 51.440389
   lon: -2.537411
 - name: "The Pilgrim Inn"
+  area: Brislington
   lat: 51.435276
   lon: -2.548318
   notes: "Two dartboards in great nick 14/11/2026"
 - name: "The Dark Horse"
+  area: Bedminster
   lat: 51.445015
   lon: -2.5926274696361817

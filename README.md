@@ -71,3 +71,6 @@ entry needs a name, lat and lon. Add `area` for the neighbourhood filter
 and `notes` for the popup if known. Remove the entry when publishing the
 review. To retire a Bristol pub from the league and map while preserving
 its review, add `archived: true` to the post.
+
+For the Bass filter, add `bass: true` to an unreviewed pub or add `bass`
+to a review's tags. The filter reflects recorded visits, not live availability.

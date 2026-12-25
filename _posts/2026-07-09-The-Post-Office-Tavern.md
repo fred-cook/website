@@ -4,7 +4,7 @@ bristol: true
 title: 📮 Pub Dartboard Review - The Post Office Tavern
 tags: darts pub dartboard-review bass
 pub: The Post Office Tavern
-location: Westbury
+location: Westbury-on-Trym
 lat: 51.490977
 lon: -2.616701
 rating: 7
