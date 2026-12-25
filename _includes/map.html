@@ -1,11 +1,6 @@
 {% assign pubs = site.posts | where: "layout", "dartboard_review" | where: "bristol", true | where_exp: "post", "post.archived != true" %}
 {% if include.overview %}
 <section class="map-shell" aria-label="Bristol pub finder">
-<div class="darts-tools map-actions">
-  <button type="button" id="filter-button" aria-controls="map-filters" aria-expanded="true">Filters</button>
-  <button type="button" id="locate">Locate me</button>
-  <button type="button" id="expand-map" aria-pressed="false">Full screen</button>
-</div>
 <form class="darts-tools" id="map-filters">
   <label>Status
     <select name="status">
@@ -29,9 +24,12 @@
       {% if pending_areas.size < site.data.unreviewed_pubs.size %}<option value="unknown">Area unlisted</option>{% endif %}
     </select>
   </label>
-  <label><input type="checkbox" name="bass"> Bass pubs</label>
-  <button type="reset">Reset</button>
 </form>
+<div class="darts-tools map-actions">
+  <button type="reset" form="map-filters">Reset</button>
+  <button type="button" id="locate">Locate me</button>
+  <button type="button" id="expand-map" aria-pressed="false">Full screen</button>
+</div>
 <div class="map-key">
   <label><input type="checkbox" id="show-scores"> Show scores</label>
   <output id="matches" aria-live="polite"></output>
@@ -46,7 +44,6 @@
   <span id="reviewed-key"><img src="/images/reviewed_icon.svg" alt=""> Reviewed</span>
   <span id="score-key" hidden>Score /10 · darker blue for higher scores</span>
   <span><img src="/images/unreviewed_icon.svg" alt=""> Unreviewed</span>
-  <span>Numbered groups zoom in</span>
 </div>
 </section>
 {% endif %}
@@ -78,8 +75,4 @@
 </template>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-{% if include.overview %}
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-{% endif %}
 <script defer src="/public/js/darts-map.js"></script>

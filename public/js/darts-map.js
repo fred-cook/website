@@ -8,19 +8,7 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
-  const clustered = filters && L.markerClusterGroup;
-  const markers = (clustered ? L.markerClusterGroup({
-    maxClusterRadius: 38,
-    disableClusteringAtZoom: 16,
-    showCoverageOnHover: false,
-    iconCreateFunction(group) {
-      const count = group.getChildCount();
-      return L.divIcon({
-        className: 'pub-cluster', iconSize: [36, 36],
-        html: '<span aria-label="Zoom to ' + count + ' pubs">+' + count + '</span>'
-      });
-    }
-  }) : L.featureGroup()).addTo(map);
+  const markers = L.featureGroup().addTo(map);
   const toggle = document.querySelector('#show-scores');
   const preference = 'darts-show-scores';
   if (toggle) {
@@ -66,26 +54,22 @@
       if (image) image.src = image.dataset.src;
       return popup;
     }, { maxWidth: 190 });
-    return { marker, id, score, area, bass };
+    return { marker, id, score, area };
   });
 
   function showPubs(focus) {
     markers.clearLayers();
     const values = filters && new FormData(filters);
-    const visible = [];
     for (const pub of pubs) {
       if (values) {
-        if (values.has('bass') && !pub.bass) continue;
         const status = pub.score ? 'reviewed' : 'pending';
         if (values.get('status') && status !== values.get('status')) continue;
         if (values.get('area') && values.get('area') !== pub.area) continue;
         if (Number(pub.score || 0) < Number(values.get('score'))) continue;
       }
-      visible.push(pub.marker);
+      markers.addLayer(pub.marker);
     }
-    if (clustered) markers.addLayers(visible);
-    else visible.forEach(marker => markers.addLayer(marker));
-    const selected = focus && pubs.find(pub => pub.id === focus && visible.includes(pub.marker));
+    const selected = focus && pubs.find(pub => pub.id === focus && markers.hasLayer(pub.marker));
     if (selected) {
       map.setView(selected.marker.getLatLng(), 16);
       selected.marker.openPopup();
@@ -95,9 +79,7 @@
       map.setView([51.4545, -2.5879], 12);
     }
     if (filters) {
-      const active = [...values.values()].filter(Boolean).length;
-      document.querySelector('#filter-button').textContent = active ? 'Filters (' + active + ')' : 'Filters';
-      const count = visible.length;
+      const count = markers.getLayers().length;
       document.querySelector('#matches').textContent = count ? count + (count === 1 ? ' pub' : ' pubs') : 'No matches';
     }
   }
@@ -118,14 +100,6 @@
       if (pub.score) pub.marker.setIcon(markerIcon(pub.score));
     }
   });
-
-  const filterButton = document.querySelector('#filter-button');
-  function setFilters(open) {
-    filters.hidden = !open;
-    filterButton.setAttribute('aria-expanded', String(open));
-  }
-  setFilters(matchMedia('(min-width: 48em)').matches);
-  filterButton.addEventListener('click', () => setFilters(filters.hidden));
 
   // A modal fills the viewport on phones without requiring the Fullscreen API.
   const shell = container.closest('.map-shell');
