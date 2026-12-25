@@ -3,13 +3,18 @@
   const container = document.querySelector('#map');
   const filters = document.querySelector('#map-filters');
   container.replaceChildren();
-  const map = L.map(container, { scrollWheelZoom: false });
+  const map = L.map(container, { scrollWheelZoom: false, maxZoom: 19 });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
   const markers = L.featureGroup().addTo(map);
   const toggle = document.querySelector('#show-scores');
+  const preference = 'darts-show-scores';
+  if (toggle) {
+    try { toggle.checked = localStorage.getItem(preference) === 'true'; }
+    catch { /* Storage can be disabled in private browsing. */ }
+  }
   const pubIcon = type => L.icon({
     iconUrl: '/images/' + type + '_icon.svg',
     iconSize: [25, 25], popupAnchor: [0, -13]
@@ -30,6 +35,14 @@
   const pubs = [...document.querySelector('#pub-data').content.children].map(popup => {
     const { lat, lon, score, area, id } = popup.dataset;
     const name = popup.querySelector('strong').textContent;
+    const bass = popup.hasAttribute('data-bass');
+    if (bass) popup.querySelector('strong').append(' · Bass');
+    const directions = document.createElement('a');
+    directions.href = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon;
+    directions.textContent = 'Directions ↗';
+    directions.target = '_blank';
+    directions.rel = 'noopener noreferrer';
+    popup.append(directions);
     const marker = L.marker([lat, lon], {
       title: name + (score ? ' – ' + score + '/10' : ' – unreviewed'),
       zIndexOffset: score ? 1000 : 0,
@@ -56,18 +69,18 @@
       }
       markers.addLayer(pub.marker);
     }
-    const selected = focus && pubs.find(pub => pub.id === focus);
+    const selected = focus && pubs.find(pub => pub.id === focus && markers.hasLayer(pub.marker));
     if (selected) {
       map.setView(selected.marker.getLatLng(), 16);
       selected.marker.openPopup();
     } else if (markers.getBounds().isValid()) {
       map.fitBounds(markers.getBounds(), { padding: [24, 24], maxZoom: 16 });
-    } else {
+    } else if (!map.getZoom()) {
       map.setView([51.4545, -2.5879], 12);
     }
     if (filters) {
       const count = markers.getLayers().length;
-      document.querySelector('#matches').textContent = count + (count === 1 ? ' pub' : ' pubs');
+      document.querySelector('#matches').textContent = count ? count + (count === 1 ? ' pub' : ' pubs') : 'No matches';
     }
   }
 
@@ -80,11 +93,36 @@
   }
   updateKey();
   toggle.addEventListener('change', () => {
+    try { localStorage.setItem(preference, String(toggle.checked)); }
+    catch { /* The toggle still works for this visit. */ }
     updateKey();
     for (const pub of pubs) {
       if (pub.score) pub.marker.setIcon(markerIcon(pub.score));
     }
   });
+
+  // A modal fills the viewport on phones without requiring the Fullscreen API.
+  const shell = container.closest('.map-shell');
+  const expand = document.querySelector('#expand-map');
+  const dialog = document.createElement('dialog');
+  dialog.className = 'map-dialog';
+  dialog.setAttribute('aria-label', 'Full screen pub map');
+  shell.after(dialog);
+  expand.addEventListener('click', () => {
+    if (dialog.open) return dialog.close();
+    dialog.append(shell);
+    dialog.showModal();
+    expand.textContent = 'Exit';
+    expand.setAttribute('aria-pressed', 'true');
+    expand.focus();
+  });
+  dialog.addEventListener('close', () => {
+    dialog.before(shell);
+    expand.textContent = 'Full screen';
+    expand.setAttribute('aria-pressed', 'false');
+    expand.focus({ preventScroll: true });
+  });
+  new ResizeObserver(() => map.invalidateSize()).observe(container);
 
   const message = document.querySelector('#location-message');
   function update() {

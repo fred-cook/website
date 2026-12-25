@@ -1,5 +1,6 @@
 {% assign pubs = site.posts | where: "layout", "dartboard_review" | where: "bristol", true | where_exp: "post", "post.archived != true" %}
 {% if include.overview %}
+<section class="map-shell" aria-label="Bristol pub finder">
 <form class="darts-tools" id="map-filters">
   <label>Status
     <select name="status">
@@ -20,17 +21,17 @@
       {% assign pending_areas = site.data.unreviewed_pubs | map: "area" | compact %}
       {% assign areas = pubs | map: "location" | concat: pending_areas | uniq | sort %}
       {% for area in areas %}<option>{{ area | escape }}</option>{% endfor %}
-      <option value="unknown">Area unlisted</option>
+      {% if pending_areas.size < site.data.unreviewed_pubs.size %}<option value="unknown">Area unlisted</option>{% endif %}
     </select>
   </label>
-  <button type="reset">Reset</button>
-  <button type="button" id="locate">Locate me</button>
 </form>
+<div class="darts-tools map-actions">
+  <button type="reset" form="map-filters">Reset</button>
+  <button type="button" id="locate">Locate me</button>
+  <button type="button" id="expand-map" aria-pressed="false">Full screen</button>
+</div>
 <div class="map-key">
   <label><input type="checkbox" id="show-scores"> Show scores</label>
-  <span id="reviewed-key"><img src="/images/reviewed_icon.svg" alt=""> Reviewed</span>
-  <span id="score-key" hidden>Score /10 · darker blue for higher scores</span>
-  <span><img src="/images/unreviewed_icon.svg" alt=""> Unreviewed</span>
   <output id="matches" aria-live="polite"></output>
 </div>
 <p id="location-message" role="status"></p>
@@ -38,6 +39,14 @@
 <div id="map" aria-label="Dartboard map" data-focus="{{ page.slug | escape }}">
   Map unavailable. <a href="/darts/reviews/">Browse the reviews</a>
 </div>
+{% if include.overview %}
+<div class="map-key map-legend">
+  <span id="reviewed-key"><img src="/images/reviewed_icon.svg" alt=""> Reviewed</span>
+  <span id="score-key" hidden>Score /10 · darker blue for higher scores</span>
+  <span><img src="/images/unreviewed_icon.svg" alt=""> Unreviewed</span>
+</div>
+</section>
+{% endif %}
 <template id="pub-data">
   {% unless include.overview or page.bristol %}
     {% assign pubs = site.posts | where: "url", page.url %}
@@ -46,7 +55,7 @@
     {% if post.lat and post.lon %}
       {% include board-photo.html review=post %}
       <article data-lat="{{ post.lat }}" data-lon="{{ post.lon }}" data-area="{{ post.location | escape }}"
-               data-id="{{ post.slug | escape }}" data-score="{{ post.rating }}">
+               {% if post.tags contains 'bass' %}data-bass{% endif %} data-id="{{ post.slug | escape }}" data-score="{{ post.rating }}">
         <strong>{{ post.pub | escape }}</strong>
         <div>{{ post.location | escape }} · {{ post.rating }}/10</div>
         {% if board %}<img data-src="{{ board | escape }}" alt="Dartboard at {{ post.pub | escape }}">{% endif %}
@@ -56,9 +65,9 @@
   {% endfor %}
   {% if include.overview or page.bristol %}
     {% for pub in site.data.unreviewed_pubs %}
-      <article data-lat="{{ pub.lat }}" data-lon="{{ pub.lon }}" data-area="{{ pub.area | default: 'unknown' | escape }}">
+      <article {% if pub.bass %}data-bass{% endif %} data-lat="{{ pub.lat }}" data-lon="{{ pub.lon }}" data-area="{{ pub.area | default: 'unknown' | escape }}">
         <strong>{{ pub.name | escape }}</strong>
-        <div>Not reviewed yet</div>
+        <div>{{ pub.area | escape }} · Not reviewed yet</div>
         {{ pub.notes | escape }}
       </article>
     {% endfor %}
