@@ -11,14 +11,6 @@ layout: default
     {% if page.tags contains 'bass' %}
       <a class="bass-link" href="/archive.html#bass">Bass pub</a>
     {% endif %}
-    {% unless page.archived %}
-      {% if page.lat and page.lon %}
-        <div class="review-actions">
-          <a href="{% if page.bristol %}/darts/map/#{{ page.slug }}{% else %}#map{% endif %}">View on map</a>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ page.lat }},{{ page.lon }}">Directions ↗</a>
-        </div>
-      {% endif %}
-    {% endunless %}
   </header>
   <div class="review-body">{{ content }}</div>
 
