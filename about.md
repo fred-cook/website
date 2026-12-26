@@ -7,21 +7,7 @@ title: About
 
 # About
 
-I'm Fred Cook, a programmer based in Bristol. This is where I write about things I've made, from a [crossword filler]({% post_url 2022-08-03-Crossword-Filler %}) to a game of [OTP Bingo]({% post_url 2025-10-22-OTP-Bingo %}) for anyone who's fed up with typing in one-time passcodes.
-
-Have a poke around [the pub on the homepage](/). The chalkboards tell you what I'm reading and what I last watched. You can also take [my bike](/commuter.html) apart or get a [random Orange Lad](/lads.html).
-
-<section class="about-darts" markdown="1">
-
-## Fancy a game of darts?
-
-I'm working my way round Bristol's pubs, reviewing their dartboards. A perfectly good pub can score very badly here. I'm only marking the dartboard set-up.
-
-[Find a board on the map](/darts/map/) · [Bristol league table](/darts/)
-
-</section>
-
-## In no particular order
+I'm Fred, a programmer based in Bristol. This is where I dump write-ups of projects on a range of topics. Currently I mostly write up reviews for dartboards here. Take a look around, the homepage is best viewed on a larger screen, but it should all be accessible on mobile. Feel free to drop me a line if you have any questions/suggestions.
 
 Here are some of my interests:
 
@@ -33,9 +19,7 @@ Here are some of my interests:
 - 🍻 [Pubbing](https://bristol.pub/invite/ps1eav8silxuv9r7i773ui2v)
 - 📖 [Reading](https://app.thestorygraph.com/profile/fuverdred)
 - 🔺 [Bass](https://www.google.com/maps/d/edit?mid=1pgF_A7wvn17yKz4KNUWqZZ62fl7Rfa8&usp=sharing)
-- 🎯 [Darts](/darts/reviews/)
+- 🎯 [Darts](/darts/)
 {: .interests }
-
-Know a pub with a dartboard I've missed? [Drop me an email](mailto:fred@fredcook.co.uk).
 
 </main>
