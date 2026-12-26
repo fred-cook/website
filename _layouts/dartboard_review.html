@@ -2,9 +2,9 @@
 layout: default
 ---
 {% assign reviews = site.posts | where: "layout", "dartboard_review" %}
-<article class="review">
+<article class="review reading">
   {% include darts-nav.html %}
-  <header class="review-heading">
+  <header class="reading-heading">
     <p>{% if page.archived %}Archived review{% elsif page.bristol %}Pub dartboard review{% else %}Away days{% endif %}</p>
     <h1>{{ page.title | split: " " | first }} {{ page.pub | escape }}</h1>
     <div>{{ page.location | escape }} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time></div>
@@ -12,7 +12,7 @@ layout: default
       <a class="bass-link" href="/archive.html#bass">Bass pub</a>
     {% endif %}
   </header>
-  <div class="review-body">{{ content }}</div>
+  <div class="reading-body">{{ content }}</div>
 
   <section class="review-verdict">
     <h2>Dartboard rating <strong>{{ page.rating }}/10</strong></h2>
@@ -45,7 +45,7 @@ layout: default
     {% endif %}
     {% assign newer = review %}
   {% endfor %}
-  <nav class="review-pager" aria-label="More dartboard reviews">
+  <nav class="reading-pager" aria-label="More dartboard reviews">
     {% if older %}<a href="{{ older.url }}"><small>← Previous review</small>{{ older.pub | escape }}</a>{% endif %}
     {% if newer %}<a href="{{ newer.url }}"><small>Next review →</small>{{ newer.pub | escape }}</a>{% endif %}
   </nav>
