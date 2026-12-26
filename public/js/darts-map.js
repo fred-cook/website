@@ -54,27 +54,33 @@
       if (image) image.src = image.dataset.src;
       return popup;
     }, { maxWidth: 190 });
-    return { marker, id, score, area, url: popup.dataset.url };
+    return { marker, id, score, area, away: popup.hasAttribute('data-away'), url: popup.dataset.url };
   });
 
   function showPubs(focus) {
     markers.clearLayers();
     const values = filters && new FormData(filters);
+    const bristolBounds = L.latLngBounds([]);
+    const area = values?.get('area');
     for (const pub of pubs) {
       if (values) {
         const status = pub.score ? 'reviewed' : 'pending';
         if (values.get('status') && status !== values.get('status')) continue;
-        if (values.get('area') && values.get('area') !== pub.area) continue;
+        const areaKey = pub.away ? 'away:' + pub.area : pub.area;
+        if (area === 'away' ? !pub.away : area && area !== areaKey) continue;
         if (Number(pub.score || 0) < Number(values.get('score'))) continue;
       }
       markers.addLayer(pub.marker);
+      if (!pub.away) bristolBounds.extend(pub.marker.getLatLng());
     }
     const selected = focus && pubs.find(pub => pub.id === focus && markers.hasLayer(pub.marker));
     if (selected) {
       map.setView(selected.marker.getLatLng(), 16);
       selected.marker.openPopup();
     } else if (markers.getBounds().isValid()) {
-      map.fitBounds(markers.getBounds(), { padding: [24, 24], maxZoom: 16 });
+      // Keep away markers on the map without zooming out of Bristol.
+      const bounds = bristolBounds.isValid() ? bristolBounds : markers.getBounds();
+      map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });
     } else if (!map.getZoom()) {
       map.setView([51.4545, -2.5879], 12);
     }
