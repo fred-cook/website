@@ -7,7 +7,11 @@ title: About
 
 # About
 
-I'm Fred, a programmer based in Bristol. This is where I dump write-ups of projects on a range of topics. Currently I mostly write up reviews for dartboards here. Take a look around, the homepage is best viewed on a larger screen, but it should all be accessible on mobile. Feel free to drop me a line if you have any questions/suggestions.
+I'm Fred, a programmer based in Bristol. This is where I dump write-ups of projects on a range of topics. At the moment I'm mostly [reviewing pub dartboards](/darts/).
+
+Have a poke around the pub on the [homepage](/). Most of the objects are clickable. It's best viewed on a larger screen, but everything should work on mobile.
+
+Feel free to [drop me a line](mailto:fred@fredcook.co.uk) if you have any questions or suggestions.
 
 Here are some of my interests:
 
