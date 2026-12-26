@@ -23,7 +23,7 @@ title: Bristol Dartboard League
         {% assign tied = league | where: 'rating', review.rating | size %}
       {% endif %}
       {% assign previous = review.rating %}
-      <tr data-area="{{ review.location | escape }}" data-date="{{ review.date | date: '%s' }}">
+      <tr id="{{ review.slug }}" data-area="{{ review.location | escape }}" data-date="{{ review.date | date: '%s' }}">
         <td>{{ rank }}{% if tied > 1 %}={% endif %}</td>
         <td><a href="{{ review.url }}">{{ review.pub | escape }}</a>
           <small>{{ review.location | escape }} · {{ review.date | date: "%-d %b %Y" }}</small>

@@ -55,7 +55,7 @@
     {% if post.lat and post.lon %}
       {% include board-photo.html review=post %}
       <article data-lat="{{ post.lat }}" data-lon="{{ post.lon }}" data-area="{{ post.location | escape }}"
-               {% if post.tags contains 'bass' %}data-bass{% endif %} data-id="{{ post.slug | escape }}" data-score="{{ post.rating }}">
+               {% if post.tags contains 'bass' %}data-bass{% endif %} data-url="{{ post.url }}" data-id="{{ post.slug | escape }}" data-score="{{ post.rating }}">
         <strong>{{ post.pub | escape }}</strong>
         <div>{{ post.location | escape }} · {{ post.rating }}/10</div>
         {% if board %}<img data-src="{{ board | escape }}" alt="Dartboard at {{ post.pub | escape }}">{% endif %}

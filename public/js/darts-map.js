@@ -54,7 +54,7 @@
       if (image) image.src = image.dataset.src;
       return popup;
     }, { maxWidth: 190 });
-    return { marker, id, score, area };
+    return { marker, id, score, area, url: popup.dataset.url };
   });
 
   function showPubs(focus) {
@@ -85,7 +85,37 @@
   }
 
   showPubs(filters ? location.hash.slice(1) : container.dataset.focus);
-  if (!filters) return;
+  if (!filters) {
+    const nearby = document.querySelector('#nearby');
+    const current = pubs.find(pub => pub.id === container.dataset.focus);
+    if (!nearby || !current) return;
+
+    const origin = current.marker.getLatLng();
+    const closest = pubs
+      .filter(pub => pub.url && pub !== current)
+      .map(pub => ({ ...pub, metres: origin.distanceTo(pub.marker.getLatLng()) }))
+      .filter(pub => pub.metres <= 5000)
+      .sort((a, b) => a.metres - b.metres)
+      .slice(0, 3);
+
+    for (const pub of closest) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = pub.url;
+      link.textContent = pub.marker.options.alt;
+      const distance = document.createElement('small');
+      distance.textContent = pub.metres < 1000
+        ? Math.round(pub.metres / 10) * 10 + ' m'
+        : (pub.metres / 1000).toFixed(1) + ' km';
+      const score = document.createElement('strong');
+      score.textContent = pub.score + '/10';
+      link.append(distance, score);
+      row.append(link);
+      nearby.querySelector('ul').append(row);
+    }
+    nearby.hidden = !closest.length;
+    return;
+  }
 
   function updateKey() {
     document.querySelector('#reviewed-key').hidden = toggle.checked;
