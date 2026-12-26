@@ -1,25 +1,47 @@
 ---
 layout: default
 ---
+<article class="reading blog-article">
+  <header class="reading-heading">
+    <p><a href="/blog/">Blog</a></p>
+    <h1>{{ page.title | escape }}</h1>
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>
+    {% if page.github %} · <a href="{{ page.github | escape }}">GitHub project</a>{% endif %}
+  </header>
+  <div class="reading-body">{{ content }}</div>
 
-<div class="post">
-  <h1 class="post-title">{{ page.title }}</h1>
-  <span class="post-date">{{ page.date | date_to_string }}</span>
-  {{ content }}
-</div>
+  {% assign articles = site.posts | where: "layout", "post" %}
+  {% for item in articles %}
+    {% if item.url == page.url %}
+      {% assign older = articles[forloop.index] %}
+      {% break %}
+    {% endif %}
+    {% assign newer = item %}
+  {% endfor %}
+  <nav class="reading-pager" aria-label="More articles">
+    {% if older %}<a rel="prev" href="{{ older.url }}"><small>← Previous article</small>{{ older.title | escape }}</a>{% endif %}
+    {% if newer %}<a rel="next" href="{{ newer.url }}"><small>Next article →</small>{{ newer.title | escape }}</a>{% endif %}
+  </nav>
 
-<div class="related">
-  <h2>Related Posts</h2>
-  <ul class="related-posts">
-    {% for post in site.related_posts limit:3 %}
-      <li>
-        <h3>
-          <a href="{{ post.url }}">
-            {{ post.title }}
-            <small>{{ post.date | date_to_string }}</small>
-          </a>
-        </h3>
-      </li>
-    {% endfor %}
-  </ul>
-</div>
+  {% assign others = articles | where_exp: "item", "item.url != page.url" | where_exp: "item", "item.url != older.url" | where_exp: "item", "item.url != newer.url" %}
+  {% assign matches = "" | split: "," %}
+  {% for tag in page.tags %}
+    {% assign tagged = others | where_exp: "item", "item.tags contains tag" %}
+    {% assign matches = matches | concat: tagged | uniq %}
+  {% endfor %}
+  <section class="suggestions">
+    {% if matches.size > 0 %}
+      <h2>Related articles</h2>
+    {% else %}
+      <h2>More from the blog</h2>
+      {% assign matches = others %}
+    {% endif %}
+    <ul>
+      {% for item in matches limit:3 %}
+        <li><a href="{{ item.url }}">{{ item.title | escape }}</a>
+          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date_to_string }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</article>

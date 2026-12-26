@@ -27,7 +27,7 @@ It is written in Python, with a TKinter GUI to help with filling out the rest of
 
 We will refer to these as the theme dictionary from now on. How many can be fitted into a crossword grid, while still allowing the rest of the grid to be filled out with words.
 
-### Grid Choice
+## Grid Choice
 
 The first question is which grid? It is tempting to think a custom grid could be made for any given set to optimise the number of fitted theme words. However, there are constraints on what a grid can look like. They must have some form of symmetry, at least two-fold rotational. The reason for symmetry is historical and uncertain, but a symmetrical grid is certainly more pleasing to look at. In fact, the Guardian uses a set number of grids (~60 when not reducing for handedness/90 degree rotational symmetry).
 
@@ -47,14 +47,16 @@ Then score each grid by multiplying the number of positions with length _n_ by t
 
 Although in the actual method it is good to look at the top 10 grids, otherwise the trend will always be towards grids with the most possible spaces.
 
-### Permutations
+## Permutations
 
 How many possible ways are there to fit the theme dictionary into the grid? We can use permutations from combinatorics, _<sup>n</sup>P<sub>r</sub>_. As an example, let's say we have two theme words which can fit into four possible positions in the grid. There are _<sup>4</sup>P<sub>2</sub>=12_ permutations if both positions are filled, plus _<sup>4</sup>P<sub>1</sub>=4_ permutations if only one positions is filled, plus the possibility of no positions being filled, for a total of 17 permutations. That last permutation may sound trivial, but it is relevant when filling out a whole grid, although one can be subtracted at the end, as an entirely empty grid is definitely not of interest. Also, if the above example were reversed and there were four possible theme words and two possible spaces the number of permutations remains the same. If we have _a_ words and _b_ positions of a given length, then the total number of permutations for that length is
-```
+
+```python
 perms = 0
 for i in range(min(a, b) + 1):
     perms += nPr(max(a, b), i)
 ```
+
 However, when we iterate over all of the length words/positions which are available the permutations are multiplied together instead of added. For the previous example grid this gives
 
 ```
@@ -71,6 +73,6 @@ TOTAL  | 1574318946365
 
 There are ~1.6 trillion possible permutations. Of course, many of these would be invalid due to letter clashes, however a first approach would require checking them to find these clashes. This doesn't take into account checking if the grid is still fillable from a much larger dictionary of words/phrases.
 
-### Fitting
+## Fitting
 
 Programs to fill crossword grids can work by letter or by word. Working by letter makes sense when using a large dictionary, as individual letters at intersecting points determine the number of possible words which will fit. However, in the case of a small dictionary it makes the most sense to fit by word. Although, optimisations can be made by caching which letters have already been tried at intersecting positions.
