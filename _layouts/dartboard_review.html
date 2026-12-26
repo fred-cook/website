@@ -1,16 +1,52 @@
 ---
 layout: default
 ---
+{% assign reviews = site.posts | where: "layout", "dartboard_review" %}
 <article class="review">
   {% include darts-nav.html %}
-  <header>
-    <h1>{{ page.title }}</h1>
-    <p>{{ page.date | date: "%-d %B %Y" }} · {{ page.location | escape }}</p>
+  <header class="review-heading">
+    <p>{% if page.archived %}Archived review{% elsif page.bristol %}Pub dartboard review{% else %}Away days{% endif %}</p>
+    <h1>{{ page.title | split: " " | first }} {{ page.pub | escape }}</h1>
+    <div>{{ page.location | escape }} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time></div>
+    {% if page.tags contains 'bass' %}
+      <a class="bass-link" href="/archive.html#bass">Bass pub</a>
+    {% endif %}
   </header>
-  {{ content }}
-  <h2>Final rating: {{ page.rating }}/10</h2>
-  <p><small>This rating is only for the dartboard set-up and doesn't reflect on the pub as a whole.</small></p>
-  {% if page.lat and page.lon %}
-    {% include map.html %}
-  {% endif %}
+  <div class="review-body">{{ content }}</div>
+
+  <section class="review-verdict">
+    <h2>Dartboard rating <strong>{{ page.rating }}/10</strong></h2>
+    {% if page.bristol and page.archived != true %}
+      {% assign league = reviews | where: "bristol", true | where_exp: "pub", "pub.archived != true" %}
+      {% assign rank = league | where_exp: "pub", "pub.rating > page.rating" | size | plus: 1 %}
+      {% assign tied = league | where: "rating", page.rating | size %}
+      <a href="/darts/#{{ page.slug }}">Bristol league <strong>{{ rank }}{% if tied > 1 %}={% endif %} of {{ league.size }}</strong></a>
+    {% endif %}
+    <small>I'm rating the dartboard set-up only.</small>
+  </section>
+
+  {% unless page.archived %}
+    {% if page.lat and page.lon %}
+      {% include map.html %}
+      {% if page.bristol %}
+        <section id="nearby" hidden>
+          <h2>Nearby dartboards</h2>
+          <small>Distances as the crow flies</small>
+          <ul></ul>
+        </section>
+      {% endif %}
+    {% endif %}
+  {% endunless %}
+
+  {% for review in reviews %}
+    {% if review.url == page.url %}
+      {% assign older = reviews[forloop.index] %}
+      {% break %}
+    {% endif %}
+    {% assign newer = review %}
+  {% endfor %}
+  <nav class="review-pager" aria-label="More dartboard reviews">
+    {% if older %}<a href="{{ older.url }}"><small>← Previous review</small>{{ older.pub | escape }}</a>{% endif %}
+    {% if newer %}<a href="{{ newer.url }}"><small>Next review →</small>{{ newer.pub | escape }}</a>{% endif %}
+  </nav>
 </article>

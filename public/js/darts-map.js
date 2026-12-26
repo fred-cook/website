@@ -54,27 +54,33 @@
       if (image) image.src = image.dataset.src;
       return popup;
     }, { maxWidth: 190 });
-    return { marker, id, score, area };
+    return { marker, id, score, area, away: popup.hasAttribute('data-away'), url: popup.dataset.url };
   });
 
   function showPubs(focus) {
     markers.clearLayers();
     const values = filters && new FormData(filters);
+    const bristolBounds = L.latLngBounds([]);
+    const area = values?.get('area');
     for (const pub of pubs) {
       if (values) {
         const status = pub.score ? 'reviewed' : 'pending';
         if (values.get('status') && status !== values.get('status')) continue;
-        if (values.get('area') && values.get('area') !== pub.area) continue;
+        const areaKey = pub.away ? 'away:' + pub.area : pub.area;
+        if (area === 'away' ? !pub.away : area && area !== areaKey) continue;
         if (Number(pub.score || 0) < Number(values.get('score'))) continue;
       }
       markers.addLayer(pub.marker);
+      if (!pub.away) bristolBounds.extend(pub.marker.getLatLng());
     }
     const selected = focus && pubs.find(pub => pub.id === focus && markers.hasLayer(pub.marker));
     if (selected) {
       map.setView(selected.marker.getLatLng(), 16);
       selected.marker.openPopup();
     } else if (markers.getBounds().isValid()) {
-      map.fitBounds(markers.getBounds(), { padding: [24, 24], maxZoom: 16 });
+      // Keep away markers on the map without zooming out of Bristol.
+      const bounds = bristolBounds.isValid() ? bristolBounds : markers.getBounds();
+      map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });
     } else if (!map.getZoom()) {
       map.setView([51.4545, -2.5879], 12);
     }
@@ -85,7 +91,37 @@
   }
 
   showPubs(filters ? location.hash.slice(1) : container.dataset.focus);
-  if (!filters) return;
+  if (!filters) {
+    const nearby = document.querySelector('#nearby');
+    const current = pubs.find(pub => pub.id === container.dataset.focus);
+    if (!nearby || !current) return;
+
+    const origin = current.marker.getLatLng();
+    const closest = pubs
+      .filter(pub => pub.url && pub !== current)
+      .map(pub => ({ ...pub, metres: origin.distanceTo(pub.marker.getLatLng()) }))
+      .filter(pub => pub.metres <= 5000)
+      .sort((a, b) => a.metres - b.metres)
+      .slice(0, 3);
+
+    for (const pub of closest) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = pub.url;
+      link.textContent = pub.marker.options.alt;
+      const distance = document.createElement('small');
+      distance.textContent = pub.metres < 1000
+        ? Math.round(pub.metres / 10) * 10 + ' m'
+        : (pub.metres / 1000).toFixed(1) + ' km';
+      const score = document.createElement('strong');
+      score.textContent = pub.score + '/10';
+      link.append(distance, score);
+      row.append(link);
+      nearby.querySelector('ul').append(row);
+    }
+    nearby.hidden = !closest.length;
+    return;
+  }
 
   function updateKey() {
     document.querySelector('#reviewed-key').hidden = toggle.checked;

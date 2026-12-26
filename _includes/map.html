@@ -1,6 +1,8 @@
-{% assign pubs = site.posts | where: "layout", "dartboard_review" | where: "bristol", true | where_exp: "post", "post.archived != true" %}
+{% assign pubs = site.posts | where: "layout", "dartboard_review" | where_exp: "post", "post.archived != true" %}
+{% assign bristol_pubs = pubs | where: "bristol", true %}
+{% unless include.overview %}{% assign pubs = bristol_pubs %}{% endunless %}
 {% if include.overview %}
-<section class="map-shell" aria-label="Bristol pub finder">
+<section class="map-shell" aria-label="Pub dartboard finder">
 <form class="darts-tools" id="map-filters">
   <label>Status
     <select name="status">
@@ -19,8 +21,15 @@
     <select name="area">
       <option value="">All areas</option>
       {% assign pending_areas = site.data.unreviewed_pubs | map: "area" | compact %}
-      {% assign areas = pubs | map: "location" | concat: pending_areas | uniq | sort %}
-      {% for area in areas %}<option>{{ area | escape }}</option>{% endfor %}
+      <option value="away">Away days</option>
+      <optgroup label="Bristol">
+        {% assign areas = bristol_pubs | map: "location" | concat: pending_areas | uniq | sort %}
+        {% for area in areas %}<option>{{ area | escape }}</option>{% endfor %}
+      </optgroup>
+      <optgroup label="Away days">
+        {% assign away_areas = pubs | where: "bristol", false | map: "location" | uniq | sort %}
+        {% for area in away_areas %}<option value="away:{{ area | escape }}">{{ area | escape }}</option>{% endfor %}
+      </optgroup>
       {% if pending_areas.size < site.data.unreviewed_pubs.size %}<option value="unknown">Area unlisted</option>{% endif %}
     </select>
   </label>
@@ -54,8 +63,8 @@
   {% for post in pubs %}
     {% if post.lat and post.lon %}
       {% include board-photo.html review=post %}
-      <article data-lat="{{ post.lat }}" data-lon="{{ post.lon }}" data-area="{{ post.location | escape }}"
-               {% if post.tags contains 'bass' %}data-bass{% endif %} data-id="{{ post.slug | escape }}" data-score="{{ post.rating }}">
+      <article data-lat="{{ post.lat }}" data-lon="{{ post.lon }}" data-area="{{ post.location | escape }}" {% unless post.bristol %}data-away{% endunless %}
+               {% if post.tags contains 'bass' %}data-bass{% endif %} data-url="{{ post.url }}" data-id="{{ post.slug | escape }}" data-score="{{ post.rating }}">
         <strong>{{ post.pub | escape }}</strong>
         <div>{{ post.location | escape }} · {{ post.rating }}/10</div>
         {% if board %}<img data-src="{{ board | escape }}" alt="Dartboard at {{ post.pub | escape }}">{% endif %}
