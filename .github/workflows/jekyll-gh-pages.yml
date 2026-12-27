@@ -19,6 +19,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SCORER_BRANCH: main
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -56,6 +58,22 @@ jobs:
 
       - name: Build Jekyll site
         run: bundle exec jekyll build -d _site
+
+      - name: Check out standalone darts scorer
+        uses: actions/checkout@v4
+        with:
+          repository: fred-cook/darts-scorer
+          ref: ${{ env.SCORER_BRANCH }}
+          path: _darts-scorer
+          persist-credentials: false
+
+      - name: Add scorer to the built site
+        working-directory: _darts-scorer
+        run: |
+          mkdir -p ../_site/darts/scorer
+          cp index.html scorer.html scorer.js game.html setup.js styles.css \
+            checkout-table.js manifest.webmanifest offline.js sw.js \
+            icon-192.png icon-512.png ../_site/darts/scorer/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
