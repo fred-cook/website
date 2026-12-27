@@ -1,5 +1,27 @@
 Code for my personal website.
 
+## Darts Scorer
+
+The [Darts Scorer](https://fredcook.co.uk/darts/scorer/) is maintained in
+[fred-cook/darts-scorer](https://github.com/fred-cook/darts-scorer).
+After Jekyll builds, GitHub Actions checks out the scorer into a temporary
+`_darts-scorer/` directory and copies only the listed files into
+`_site/darts/scorer/`. A local Jekyll build alone omits the app.
+
+The workflow tracks `main`. To use another branch, change `SCORER_BRANCH`
+in `.github/workflows/jekyll-gh-pages.yml`. Keep the scorer files together
+so the service worker stays scoped to `/darts/scorer/`. Update the copy
+list if the scorer adds assets.
+
+Pushes to the website's `main` branch and the daily build at 06:17 UTC
+pick up the latest scorer.
+
+To deploy sooner, open **Actions** in the website repository, select
+**Build and Deploy Jekyll to GitHub Pages**, click **Run workflow**,
+choose the website's `main` branch and click **Run workflow** again.
+
+## Theme examples
+
 Below are some hooks that may  be useful for reference.
 
 <div class="message">

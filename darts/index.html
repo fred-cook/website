@@ -3,7 +3,11 @@ layout: darts
 title: Bristol Dartboard League
 ---
 {% assign league = site.posts | where: "layout", "dartboard_review" | where: "bristol", true | where_exp: "post", "post.archived != true" | sort: "rating" | reverse %}
-<p>I'm scoring the dartboard set-up out of ten. The beer, the decor and the quality of my darts don't count.</p>
+<aside class="match-tools">
+  Playing a match?
+  <a href="/darts/scorer/" target="_blank" rel="noopener" aria-label="Darts Scorer (opens in a new tab)">Darts Scorer <span aria-hidden="true">↗</span></a>
+</aside>
+<p>I'm rating the dartboard set-up out of ten. The beer, the decor and the quality of my darts don't count.</p>
 <div class="darts-tools">
   <span><strong>{{ league.size }}</strong> reviewed · <a href="/darts/map/">{{ site.data.unreviewed_pubs.size }} unreviewed</a></span>
   <label hidden id="sort-label">Sort by

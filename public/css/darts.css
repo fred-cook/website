@@ -58,6 +58,23 @@
   margin: 1rem 0;
 }
 .darts-tools { justify-content: space-between; }
+.match-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 .5rem;
+  margin: -.8rem 0 1.2rem;
+  background: var(--cream);
+  color: var(--felt);
+  border-radius: .35rem;
+  font-size: .85rem;
+}
+.match-tools a {
+  padding: .6rem 0;
+  font-weight: 700;
+  text-decoration: underline;
+}
 .darts-tools button, .darts-tools select {
   font: inherit;
   background: white;
