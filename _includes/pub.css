@@ -127,3 +127,45 @@
   fill-opacity: .95;
   pointer-events: none;
 }
+
+.pub-directory {
+  font: inherit;
+  background: #143e33;
+  color: #fff9e7;
+  border: 1px solid #dbb978;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px #0006;
+  margin: auto;
+  width: min(24rem, 92vw);
+  max-height: 85dvh;
+  padding: 1rem;
+  overscroll-behavior: contain;
+}
+.pub-directory::backdrop { background: #160d08a8; }
+.pub-directory h2 { margin: 0 0 .5rem; color: #ffdc87; font-size: 1.1rem; line-height: 44px; }
+.pub-directory form { float: right; margin: 0; }
+.pub-directory button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.pub-directory a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: .35rem;
+  border-top: 1px solid #fff9e738;
+  color: inherit;
+  font-size: .88rem;
+}
+.pub-directory a:hover, .pub-directory button:hover { background: #225746; }
+.pub-directory :focus-visible { outline: 3px solid #ffdc87; outline-offset: -3px; }
+.pub-links a:active { fill-opacity: .4; stroke-opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .pub-links a { transition: none; }
+}

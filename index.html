@@ -5,6 +5,11 @@ title: Home
 
 <section class="pub" aria-label="Fred Cook’s pub">
   {% include pub-links.html %}
+  <dialog class="pub-directory" aria-labelledby="directory-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="directory-title"></h2>
+    <nav aria-labelledby="directory-title"></nav>
+  </dialog>
 </section>
 <script defer src="/public/js/pub.js"></script>
 

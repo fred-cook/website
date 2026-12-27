@@ -85,11 +85,69 @@
   }
   loadShapes();
 
+  const directory = document.querySelector('.pub-directory');
+  const pumps = links.filter(link => link.querySelector('[id^="pump_clip_"]'));
+  const reviews = links.filter(link => link.closest('.review-board'));
+
+  function showLinks(title, choices) {
+    directory.querySelector('h2').textContent = title;
+    directory.querySelector('nav').replaceChildren(...choices.map(link => {
+      const item = document.createElement('a');
+      item.href = link.getAttribute('href');
+      item.textContent = link.querySelector('.pub-name')?.textContent ||
+        link.getAttribute('aria-label');
+      if (link.hasAttribute('target')) {
+        item.target = '_blank';
+        item.rel = 'noopener noreferrer';
+      }
+      return item;
+    }));
+    directory.showModal();
+    directory.scrollTop = 0;
+  }
+
+  directory.addEventListener('click', event => {
+    if (event.target !== directory) return;
+    const box = directory.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) directory.close();
+  });
+
+  // Keep direct keyboard and mouse links. On touch screens, give small
+  // objects a 44px hit area and offer a choice for tightly packed groups.
+  overlay.addEventListener('click', event => {
+    if (!event.detail || (event.pointerType !== 'touch' &&
+        !matchMedia('(pointer: coarse)').matches)) return;
+    let link = event.target.closest('a');
+    if (!link) {
+      let nearest = Infinity;
+      for (const candidate of links) {
+        const box = candidate.getBoundingClientRect();
+        const dx = Math.abs(event.clientX - box.left - box.width / 2);
+        const dy = Math.abs(event.clientY - box.top - box.height / 2);
+        if (dx > Math.max(22, box.width / 2) || dy > Math.max(22, box.height / 2)) continue;
+        const distance = Math.hypot(dx, dy);
+        if (distance < nearest) {
+          nearest = distance;
+          link = candidate;
+        }
+      }
+    }
+    if (!link) return;
+    if (pumps.includes(link) || reviews.includes(link)) {
+      event.preventDefault();
+      if (pumps.includes(link)) showLinks('Beer pumps', pumps);
+      else showLinks('Dartboard reviews', reviews);
+    } else if (!event.target.closest('a')) {
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    }
+  });
+
   const enabled = matchMedia('(min-width: 48em) and (prefers-reduced-motion: no-preference)');
   let timer;
   let previous;
 
-  function schedule() {
+  function schedule(first = false) {
     clearTimeout(timer);
     previous?.classList.remove('hint');
     if (!enabled.matches || document.hidden || !links.length) return;
@@ -99,10 +157,10 @@
       const choices = links.filter(link => link !== previous);
       previous = choices[Math.floor(Math.random() * choices.length)] || links[0];
       previous.classList.add('hint');
-    }, 10000 + Math.random() * 10000);
+    }, first === true ? 1800 : 10000 + Math.random() * 10000);
   }
 
   enabled.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
-  schedule();
+  schedule(true);
 })();
