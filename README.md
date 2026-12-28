@@ -109,7 +109,9 @@ to a review's tags. The label reflects recorded visits, not live availability.
 ## Wordslide
 
 The game is available directly at `/wordslide/` without a navigation entry.
-Jekyll copies the bundled game from `wordslide/`. Each Pages build uses
-`dist/` from the public `fred-cook/wordslide` main branch when available.
-To update the local fallback, copy the standalone game's `dist/` contents
-into `wordslide/` and commit the changes.
+Each Pages build checks out the public `fred-cook/wordslide` main branch
+and copies its `dist/` contents into `_site/wordslide/` after Jekyll runs.
+The build stops if the checkout or required files are unavailable.
+
+Local Jekyll builds omit the game. For a local preview, open
+`../wordslide/dist/index.html` from a sibling checkout.

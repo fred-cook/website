@@ -81,16 +81,21 @@ jobs:
       - name: Build Jekyll site
         run: bundle exec jekyll build -d _site
 
-      - name: Refresh Wordslide from the standalone game
+      - name: Check out standalone Wordslide
+        uses: actions/checkout@v4
+        with:
+          repository: fred-cook/wordslide
+          ref: main
+          path: _wordslide
+          persist-credentials: false
+
+      - name: Add Wordslide to the built site
         run: |
-          if git clone --quiet --depth 1 --branch main https://github.com/fred-cook/wordslide.git _wordslide &&
-             test -s _wordslide/dist/index.html && test -s _wordslide/dist/styles.css &&
-             test -s _wordslide/dist/game.js && test -s _wordslide/dist/grids.js; then
-            mv _site/wordslide _bundled-wordslide
-            cp -R _wordslide/dist _site/wordslide
-          else
-            echo "::notice::Standalone Wordslide unavailable. Using the bundled game."
-          fi
+          for file in index.html styles.css game.js grids.js; do
+            test -s "_wordslide/dist/$file"
+          done
+          mkdir -p _site/wordslide
+          cp -R _wordslide/dist/. _site/wordslide/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
