@@ -4,9 +4,10 @@ Code for my personal website.
 
 The [Darts Scorer](https://fredcook.co.uk/darts/scorer/) is maintained in
 [fred-cook/darts-scorer](https://github.com/fred-cook/darts-scorer).
-After Jekyll builds, GitHub Actions checks out the scorer into a temporary
-`_darts-scorer/` directory and copies only the listed files into
-`_site/darts/scorer/`. A local Jekyll build alone omits the app.
+GitHub Actions checks out the scorer into a temporary `_darts-scorer/`
+directory and copies the listed files into `darts/scorer/` before building.
+The scorer layout inserts the shared link preview into each HTML page.
+A local Jekyll build alone omits the app.
 
 The workflow tracks `main`. To use another branch, change `SCORER_BRANCH`
 in `.github/workflows/jekyll-gh-pages.yml`. Keep the scorer files together
@@ -19,6 +20,14 @@ pick up the latest scorer.
 To deploy sooner, open **Actions** in the website repository, select
 **Build and Deploy Jekyll to GitHub Pages**, click **Run workflow**,
 choose the website's `main` branch and click **Run workflow** again.
+
+## Link previews
+
+The shared preview uses `/images/preview.jpg` by default. For dartboard
+reviews, the title uses `pub` and the photo comes from the same figure
+as the blog and map. Use `board.jpg`, `dartboard.jpg` or `board-close.jpg`
+for that photo. An optional `preview` supplies a short description in
+place of the excerpt.
 
 ## Theme examples
 
