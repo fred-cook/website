@@ -96,3 +96,11 @@ its review, add `archived: true` to the post.
 
 For the Bass popup label, add `bass: true` to an unreviewed pub or add `bass`
 to a review's tags. The label reflects recorded visits, not live availability.
+
+## Wordslide
+
+The game is available directly at `/wordslide/` without a navigation entry.
+Jekyll copies the bundled game from `wordslide/`. Each Pages build uses
+`dist/` from the public `fred-cook/wordslide` main branch when available.
+To update the local fallback, copy the standalone game's `dist/` contents
+into `wordslide/` and commit the changes.
