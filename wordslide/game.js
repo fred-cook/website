@@ -19,6 +19,26 @@ const labels = lines.map(() => {
   return label;
 });
 let order, historyStack, won;
+// Derive elapsed time from the clock so throttled callbacks never lose seconds.
+let elapsed = 0, startedAt = 0, ticker = null;
+function displayTime(){
+  const total = elapsed + (ticker === null ? 0 : performance.now() - startedAt);
+  const seconds = Math.floor(total / 1000);
+  const pad = value => String(value).padStart(2, '0');
+  get('timer').textContent = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
+}
+function startTimer(){
+  if(ticker !== null) return;
+  startedAt = performance.now();
+  ticker = setInterval(displayTime, 250);
+}
+function stopTimer(){
+  if(ticker === null) return;
+  elapsed += performance.now() - startedAt;
+  clearInterval(ticker);
+  ticker = null;
+  displayTime();
+}
 function loadGrid(index){
   current = index;
   solution = grids[current]+' ';
@@ -58,6 +78,9 @@ function scramble() {
   } while(order[15]!==15 || layout===previous ||
     [solution,transpose].some(goal => positions.filter(i => layout[i]!==goal[i]).length<11) ||
     lines.some(line => targets.includes(line.map(i=>layout[i]).join('').trim())));
+  stopTimer();
+  elapsed = 0;
+  displayTime();
   historyStack = [];
   render();
 }
@@ -87,13 +110,15 @@ function render(){
   get('count').textContent = found.size+' / 8';
   get('undo').disabled = !historyStack.length;
   if(won){
-    get('result').textContent = 'You solved the grid in '+historyStack.length+' moves.';
+    stopTimer();
+    get('result').textContent = 'Solved in '+get('timer').textContent+' with '+historyStack.length+' moves.';
     get('win').showModal();
   }
 }
 function move(i){
   const gap = order.indexOf(15);
   if(won || !aligned(i,gap)) return;
+  startTimer();
   historyStack.push(order.slice());
   const step = Math.sign(i-gap) * (i%4===gap%4 ? 4 : 1);
   for(let j=gap;j!==i;j+=step) swap(j,j+step);
@@ -105,6 +130,7 @@ function slide(delta){
 }
 get('undo').onclick = () => {
   if(historyStack.length){
+    if(won) startTimer();
     order=historyStack.pop();
     render();
   }
