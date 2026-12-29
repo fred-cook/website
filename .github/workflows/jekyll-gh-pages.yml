@@ -97,6 +97,22 @@ jobs:
           mkdir -p _site/wordslide
           cp -R _wordslide/dist/. _site/wordslide/
 
+      - name: Check out Lad Sweeper
+        uses: actions/checkout@v4
+        with:
+          repository: fred-cook/lad-sweeper
+          ref: main
+          path: _lad-sweeper
+          persist-credentials: false
+
+      - name: Add Lad Sweeper to the built site
+        working-directory: _lad-sweeper
+        run: |
+          dest=../_site/ladsweeper
+          mkdir -p "$dest/assets/images-8bit/web"
+          cp index.html style.css game.js ui.js "$dest/"
+          cp assets/images-8bit/web/{lad,lad_rear,flag,winning_lad,dead_lad}.png "$dest/assets/images-8bit/web/"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
