@@ -1,5 +1,14 @@
 Code for my personal website.
 
+## Bass map
+
+The [Bass map](/bass/) loads a snapshot from the
+[National Bass Directory scraper](https://github.com/fred-cook/Bass-map).
+Pages copies `pub_locations/locations.json` from the scraper's main branch
+after each build. Publish that file in Bass-map before deploying the page.
+For a local build with the repositories side by side, run
+`cp ../Bass-map/pub_locations/locations.json _site/bass/` after Jekyll builds.
+
 ## Darts Scorer
 
 The [Darts Scorer](https://fredcook.co.uk/darts/scorer/) is maintained in

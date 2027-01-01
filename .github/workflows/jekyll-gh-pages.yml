@@ -81,6 +81,18 @@ jobs:
       - name: Build Jekyll site
         run: bundle exec jekyll build -d _site
 
+      - name: Check out National Bass Directory data
+        uses: actions/checkout@v4
+        with:
+          repository: fred-cook/Bass-map
+          ref: main
+          path: _bass-map
+          sparse-checkout: pub_locations
+          persist-credentials: false
+
+      - name: Add Bass locations to the built site
+        run: cp _bass-map/pub_locations/locations.json _site/bass/locations.json
+
       - name: Check out standalone Wordslide
         uses: actions/checkout@v4
         with:
