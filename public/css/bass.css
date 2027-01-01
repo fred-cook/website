@@ -1,0 +1,35 @@
+.bass h1 { font-size: clamp(1.25rem, 5vw, 2rem); }
+.bass-tools, .bass-key {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+.bass-tools input, .bass-tools select {
+  min-width: 0;
+  background: white;
+  color: inherit;
+  border: 1px solid #bdaea2;
+  border-radius: .4rem;
+  padding: .5rem;
+  font: 16px system-ui, sans-serif;
+}
+.bass-tools input { flex: 1; }
+.bass-key { font-size: .75rem; flex-wrap: wrap; }
+.bass-key img { width: 22px; display: inline-block; vertical-align: middle; margin: 0; }
+.bass-key output { margin-left: auto; }
+.bass #map { height: clamp(360px, 65dvh, 750px); isolation: isolate; margin-bottom: 1rem; }
+.bass #map img { border-radius: 0; margin: 0; }
+.bass .cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid white;
+  color: white;
+  background: #9e1b21;
+  box-shadow: 0 1px 5px #0006;
+  font: bold 15px system-ui;
+}
+.bass .leaflet-popup-content { font-size: 14px; line-height: 1.5; }
+.bass .leaflet-popup-content strong { font-size: 18px; }
+.bass p { font-size: .85rem; margin-bottom: .25rem; }

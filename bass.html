@@ -1,0 +1,32 @@
+---
+layout: default
+title: National Bass Map
+permalink: /bass/
+excerpt: Find pubs serving Draught Bass, either permanently or as a guest beer.
+---
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="/public/css/bass.css">
+<main class="bass">
+  <h1>{{ page.title }}</h1>
+  <div class="bass-tools">
+    <input type="search" aria-label="Search listings" placeholder="Pub, place or postcode">
+    <select aria-label="Bass availability">
+      <option value="">All listings</option>
+      <option value="Perm">Permanent</option>
+      <option value="Guest">Guest</option>
+    </select>
+  </div>
+  <div class="bass-key">
+    <span><img src="/images/permanent_logo.png" alt=""> Permanent</span>
+    <span><img src="/images/guest_logo.svg" alt=""> Guest</span>
+    <output>Loading…</output>
+  </div>
+  <div id="map" aria-label="Bass pub map"></div>
+  <p>Listings from the <a href="https://nationalbassdirectory.wordpress.com/">National Bass Directory</a>.
+    Also available on <a href="https://www.google.com/maps/d/viewer?mid=1pgF_A7wvn17yKz4KNUWqZZ62fl7Rfa8">Google My Maps</a>.</p>
+  <small><a href="https://postcodes.io/docs/licences/">Postcodes.io data credits</a></small>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="/public/js/bass-map.js"></script>
