@@ -125,6 +125,22 @@ jobs:
           cp index.html style.css game.js ui.js "$dest/"
           cp assets/images-8bit/web/{lad,lad_rear,flag,winning_lad,dead_lad}.png "$dest/assets/images-8bit/web/"
 
+      - name: Check out Lad Darts
+        uses: actions/checkout@v4
+        with:
+          repository: fred-cook/darts-lad
+          ref: main
+          path: _darts-lad
+          persist-credentials: false
+
+      - name: Add Lad Darts to the built site
+        working-directory: _darts-lad
+        run: |
+          dest=../_site/lad-darts
+          mkdir -p "$dest"
+          cp index.html style.css checkout-table.js rules.js art.js game.js "$dest/"
+          cp -R assets "$dest/"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
